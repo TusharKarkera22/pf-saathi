@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'PF Saathi',
-  description: 'A plain-language PF claim companion',
+  description: 'A plain-language PF claim companion for Indian workers',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
