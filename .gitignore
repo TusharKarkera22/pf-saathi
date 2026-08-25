@@ -1,6 +1,7 @@
 node_modules
+.next
+out
 dist
+next-env.d.ts
 *.local
 *.tsbuildinfo
-vite.config.js
-vite.config.d.ts
