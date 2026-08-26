@@ -12,6 +12,17 @@ The homepage will help a visitor identify their audience and reach a primary tas
 
 The design principle is simple: do not recreate a crowded government portal. Organize services around people, intentions, status clarity, and the next useful action.
 
+### 1.1 Document precedence
+
+This document is a dated, user-approved addendum to `docs/PF-SAATHI-BUILD-SPEC.md`. For this repository it supersedes only the following parts of that older specification:
+
+- **§3.2 Scope:** pensioner pages and an informational employer area are now in scope as defined here. Final settlement, pension calculation, real pension administration, real employer compliance, and live EPFO actions remain out of scope.
+- **§4.1 and §4.2 Stack and layout:** the repository has already migrated to Next.js App Router, React, and TypeScript. The existing implementation is authoritative; this work does not migrate back to Vite or Express.
+- **§10.1 Home route:** `/` becomes the audience-first gateway and the existing Money Map moves to `/employee`.
+- **§17 Build order:** the delivery sequence in §17 of this addendum governs this redesign increment.
+
+All other non-negotiables, verified employee facts, safety rules, deterministic decision boundaries, honesty requirements, language requirements, performance budgets, and demo constraints in `PF-SAATHI-BUILD-SPEC.md` remain binding. If an apparent conflict is not explicitly listed above, the older build specification wins.
+
 ## 2. Context and evidence
 
 The current EPFO public homepage has improved visually, but it still distributes citizen journeys across separate member, passbook, pension, grievance, employer, UMANG, and informational surfaces. Common user reports describe login uncertainty, portal outages, unclear rejection reasons, inconsistent status updates, and difficulty knowing which portal owns the next step.
@@ -24,6 +35,20 @@ The opportunity is broader than visual polish:
 - Pensioners face a more human and accessibility-heavy problem: biometric failure, inability to visit an office, unclear Digital Life Certificate status, and the risk of interrupted pension payments. EPFO introduced face authentication and doorstep Digital Life Certificate support to address these barriers.
 
 This makes the pensioner experience the strongest secondary hackathon journey. It demonstrates accessibility and assisted service design while remaining adjacent to PF Saathi's core promise: explain financial status, ownership, and next steps in plain language.
+
+### Additional verified fact base for this addendum
+
+The following official-source facts are safe to use in the new pensioner and employer content. They extend the older specification's §2.1 only for this redesign:
+
+| Fact | Safe product use | Source |
+| --- | --- | --- |
+| EPS pensioners who cannot use a smartphone or visit an office may use IPPB doorstep Digital Life Certificate assistance | Offer doorstep assistance as an official option; do not imply PF Saathi books it | EPFO doorstep DLC circular |
+| Digital Life Certificates may require manual EPFO approval after PPO and pensioner-detail verification | Explain a submitted/pending state without guaranteeing acceptance time | EPFO doorstep DLC circular |
+| Aadhaar face authentication is an official Digital Life Certificate channel | Present it as an external official option; PF Saathi never captures biometrics | EPFO/Labour Ministry material |
+| The revamped ECR separates return and payment, adds system validation, and permits revision under conditions | Use only in the employer information preview | EPFO revamped ECR page |
+| EPFO extended the September 2025 ECR filing date because establishments reported adaptation difficulty | Use as research rationale, not as a current deadline | PIB, 13 October 2025 |
+
+No pension amount, payment date, certificate date, owner, or status in the prototype is a factual claim about a real person. Those values come only from the canonical synthetic fixture in §11.4.
 
 ### Research references
 
@@ -43,6 +68,8 @@ This makes the pensioner experience the strongest secondary hackathon journey. I
 5. Present employer tasks coherently without implementing fake compliance transactions.
 6. Meet the existing hackathon requirements for low bandwidth, multilingual use, accessibility, offline resilience, deterministic decisions, and synthetic data.
 7. Preserve a clear safety boundary between PF Saathi and official EPFO systems.
+8. Preserve the scored honesty experience, including the judge toggle that exposes mock data beside its interpreted output.
+9. Preserve an English, Hindi, and Marathi voice path for bounded suggested questions; voice must never become a free-form decision engine.
 
 ## 4. Non-goals
 
@@ -92,6 +119,16 @@ The employer area organizes high-value tasks without simulating completion:
 
 Actions that require official systems are clearly labelled and point to an explanatory preview or official destination. No synthetic success message may imply that a real statutory action was performed.
 
+The employer hub is entirely informational. It never displays a synthetic filing status, compliance score, deadline, challan result, or payment confirmation.
+
+| Employer task | PF Saathi behavior | Official destination |
+| --- | --- | --- |
+| File or revise ECR | Explain the revamped workflow and show a leave-PF-Saathi notice | [EPFO Employer Portal](https://unifiedportal-emp.epfindia.gov.in/epfo/) |
+| Check challan or payment | Explain that status is available only after official sign-in | [EPFO Employer Portal](https://unifiedportal-emp.epfindia.gov.in/epfo/) |
+| Correct employee records | Show an informational checklist and route to the official interface | [EPFO Employer Portal](https://unifiedportal-emp.epfindia.gov.in/epfo/) |
+| Understand revamped ECR | Summarize verified features and link to official guidance | [EPFO revamped ECR](https://www.epfindia.gov.in/site_en/revamped_ecr.php) |
+| Get technical help | Show the verified EPFO help channel and official portal | [EPFO Employer Portal](https://unifiedportal-emp.epfindia.gov.in/epfo/) |
+
 ## 6. Information architecture
 
 ### 6.1 Routes
@@ -110,6 +147,7 @@ Actions that require official systems are clearly labelled and point to an expla
 | `/pensioner/payments` | Pension payment timeline and missing-payment branch |
 | `/pensioner/help` | Assisted, doorstep, office, and grievance options |
 | `/employer` | Employer task overview |
+| `/saathi` | Bounded English, Hindi, and Marathi voice/help path required by the original spec |
 | `/honesty` | Existing real-versus-simulated disclosure |
 
 The current `/` Money Map moves to `/employee`. Existing claim URLs remain unchanged. The new homepage must make the employee journey as easy to enter as it is today.
@@ -164,6 +202,14 @@ Collects official helplines, grievance guidance, office or doorstep support, and
 ### `NoticeList`
 
 Shows dated notices in a stable list. No ticker, marquee, autoplay, or duplicated carousel content.
+
+### `JudgeToggle`
+
+Implements the original scored honesty interaction: raw synthetic input is shown beside the bounded interpreted output and the facts used. It is available from `/honesty` and does not expose secrets or unmasked identifiers.
+
+### `VoiceHelp`
+
+Supports the original bounded suggested questions in English, Hindi, and Marathi. It uses generated action buttons and predefined safe fallbacks. Voice never calculates money, chooses eligibility, invents a pension state, or submits an action.
 
 ## 8. Pensioner experience
 
@@ -308,7 +354,44 @@ interface PensionDemoAdapter {
 
 The adapter returns facts. UI copy translates those facts but cannot invent payment dates, acceptance, or submission results.
 
-### 11.4 Service catalog
+### 11.4 Canonical synthetic pensioner fixture
+
+All pensioner pages and tests use one canonical person so copy, status ownership, and timelines cannot diverge:
+
+```ts
+const ashaKulkarni = {
+  id: 'pensioner_asha',
+  name: 'Asha Kulkarni',
+  age: 68,
+  city: 'Nashik',
+  preferredLanguage: 'mr',
+  maskedPpo: 'NSK••••2714',
+  maskedBankAccount: 'SBI ••8842',
+  monthlyPension: 3250,
+  dataSource: 'SYNTHETIC',
+};
+```
+
+Two deterministic scenarios derive from this fixture:
+
+| Scenario | Payment state | Life Certificate state | Owner | Required UI response |
+| --- | --- | --- | --- | --- |
+| `PENSION_ON_TRACK` | Latest synthetic payment recorded; next payment not guaranteed | `CURRENT` | `NONE` | Confirm the last known event and say no action is currently needed |
+| `PENSION_PAYMENT_MISSING` | Expected synthetic payment absent from the timeline | `SUBMITTED_PENDING_UPDATE` | `EPFO` | Explain that certificate receipt is known but record update is pending; offer official assistance and an editable grievance draft |
+
+Status-to-owner mapping is deterministic:
+
+| Status | Owner |
+| --- | --- |
+| `CURRENT` | `NONE` |
+| `SUBMITTED_PENDING_UPDATE` | `EPFO` |
+| `ACTION_REQUIRED` | `PENSIONER` |
+| `BANK_RETURNED_PAYMENT` | `BANK` |
+| `UNAVAILABLE` | `UNKNOWN` |
+
+Dates and values used in the demo are fixture data, visibly labelled synthetic, and never presented as policy deadlines or live EPFO facts.
+
+### 11.5 Service catalog
 
 The service catalog is static, typed data with:
 
@@ -392,6 +475,8 @@ Use a high-salience warning for OTP, credential, payment, or impersonation risks
 - Unknown-status and unavailable-state tests.
 - Safety-copy tests for credentials, OTP, payment, and official-service boundaries.
 - Route and production-build validation.
+- Judge-toggle fixture and disclosure tests.
+- Bounded voice-action and fallback tests for English, Hindi, and Marathi.
 
 ### Manual
 
@@ -401,7 +486,8 @@ Use a high-salience warning for OTP, credential, payment, or impersonation risks
 - 200% text zoom.
 - English, Hindi, and Marathi overflow checks.
 - Reduced motion and high contrast.
-- Slow 3G and 4× CPU throttle.
+- Slow 3G and 4× CPU throttle during routine development.
+- Final throttled 2G test proving first meaningful render in 2.5 seconds or less.
 - Offline reload after first visit.
 - All empty, unknown, unavailable, and retry states.
 
@@ -414,6 +500,10 @@ Use a high-salience warning for OTP, credential, payment, or impersonation risks
 - No autoplay, ticker, or carousel is present.
 - No screen can reasonably be mistaken for a live official EPFO transaction.
 - The two-minute employee demo remains intact.
+- First paint remains at or below 120KB gzipped.
+- First meaningful render remains at or below 2.5 seconds on throttled 2G.
+- English, Hindi, and Marathi voice/help paths work with bounded suggested actions.
+- The judge toggle shows raw synthetic input beside interpreted output and its provenance.
 
 ## 17. Delivery sequence
 
@@ -423,8 +513,10 @@ Use a high-salience warning for OTP, credential, payment, or impersonation risks
 4. Add service search and shared help/notice sections.
 5. Add pension fixtures, adapter, hub, Life Certificate, payment, and help routes.
 6. Add the employer overview.
-7. Add accessibility and caregiver preferences.
-8. Add tests, offline handling, performance checks, and final copy review.
+7. Implement and connect the bounded three-language voice/help path.
+8. Complete the `/honesty` judge toggle for the new audience and pension fixtures.
+9. Add accessibility and caregiver preferences.
+10. Add tests, offline handling, the ≤120KB first-paint check, the ≤2.5s throttled-2G check, and final copy review.
 
 ## 18. Approval record
 
