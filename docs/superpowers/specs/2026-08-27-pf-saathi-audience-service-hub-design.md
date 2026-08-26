@@ -1,0 +1,440 @@
+# PF Saathi Audience-First Service Hub Design
+
+**Date:** 27 August 2026  
+**Status:** Approved design, pending written-spec review  
+**Product:** PF Saathi — independent Build What Moves India hackathon prototype
+
+## 1. Summary
+
+PF Saathi will evolve from a single employee Money Map into an audience-first public service hub for employees, pensioners, and employers. The product remains an independent prototype, not an EPFO replacement or official government service.
+
+The homepage will help a visitor identify their audience and reach a primary task within two interactions. The employee claim journey remains the fully functional hackathon story. A second detailed pensioner experience will address pension payments, Digital Life Certificate status, and assisted-service discovery. Employer services will be presented as a clear, polished overview without pretending that real ECR, payment, or compliance actions are available.
+
+The design principle is simple: do not recreate a crowded government portal. Organize services around people, intentions, status clarity, and the next useful action.
+
+## 2. Context and evidence
+
+The current EPFO public homepage has improved visually, but it still distributes citizen journeys across separate member, passbook, pension, grievance, employer, UMANG, and informational surfaces. Common user reports describe login uncertainty, portal outages, unclear rejection reasons, inconsistent status updates, and difficulty knowing which portal owns the next step.
+
+The opportunity is broader than visual polish:
+
+- GIGW 3.0 calls for government services to be usable, user-centric, and universally accessible.
+- EPFO's own 3.0 procurement material calls for multilingual, accessible, low-bandwidth user-facing services.
+- Employers experienced enough difficulty adapting to the revamped ECR workflow that EPFO extended a filing deadline in October 2025.
+- Pensioners face a more human and accessibility-heavy problem: biometric failure, inability to visit an office, unclear Digital Life Certificate status, and the risk of interrupted pension payments. EPFO introduced face authentication and doorstep Digital Life Certificate support to address these barriers.
+
+This makes the pensioner experience the strongest secondary hackathon journey. It demonstrates accessibility and assisted service design while remaining adjacent to PF Saathi's core promise: explain financial status, ownership, and next steps in plain language.
+
+### Research references
+
+- [EPFO public website](https://www.epfo.gov.in/)
+- [Guidelines for Indian Government Websites and Apps 3.0](https://guidelines.india.gov.in/)
+- [UX4G Design System](https://www.ux4g.gov.in/)
+- [EPFO doorstep Digital Life Certificate circular](https://www.epfindia.nic.in/site_docs/PDFs/Circulars/Y2025-2026/Circular_RolloutOfDoorstepDLCServices_IPPB.pdf)
+- [PIB: extension for revamped ECR filing](https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2178587&lang=2&reg=48)
+- [PIB: key EPFO services through a single login](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2168059&lang=1&reg=3)
+
+## 3. Goals
+
+1. Give employees, pensioners, and employers an obvious entry point from one homepage.
+2. Let each audience discover a primary service within two interactions.
+3. Preserve and strengthen the complete employee claim journey already in the project.
+4. Add a meaningful pensioner journey focused on payment clarity, Life Certificate status, and assistance.
+5. Present employer tasks coherently without implementing fake compliance transactions.
+6. Meet the existing hackathon requirements for low bandwidth, multilingual use, accessibility, offline resilience, deterministic decisions, and synthetic data.
+7. Preserve a clear safety boundary between PF Saathi and official EPFO systems.
+
+## 4. Non-goals
+
+- Rebuilding the entire EPFO website or its information archive.
+- Using the official EPFO logo, Government of India emblem, or language that implies endorsement.
+- Real EPFO authentication, account access, OTP handling, claim filing, ECR upload, payment, or grievance submission.
+- Complete employer or pension administration workflows.
+- Adding ornamental sections, decorative imagery, social feeds, leadership profiles, or promotional carousels.
+- Replacing the existing deterministic employee rules engine with generated decisions.
+
+## 5. Audiences and depth
+
+### 5.1 Employee — primary functional journey
+
+The employee experience remains the hackathon's end-to-end demonstration:
+
+`Employee hub → Money Map → readiness check → blocker fix → need and amount → claim tracking → delay explanation → grievance draft`
+
+The existing Rekha Pawar persona, rules, fixtures, and claim routes remain canonical.
+
+### 5.2 Pensioner — secondary detailed journey
+
+The pensioner experience answers four urgent questions:
+
+1. Did my latest pension arrive?
+2. Is my Digital Life Certificate accepted?
+3. Do I need to do anything now?
+4. Where can I get help if I cannot complete the process digitally?
+
+The detailed journey is:
+
+`Pensioner hub → payment summary → Life Certificate status → choose digital, doorstep, or office assistance → confirm next step`
+
+A missing-payment branch adds:
+
+`Missing payment → identify current owner → explain evidence → prepare grievance draft → show official assistance channels`
+
+### 5.3 Employer — structured service overview
+
+The employer area organizes high-value tasks without simulating completion:
+
+- File or revise ECR
+- Check challan and payment status
+- Correct employee records
+- Review upcoming compliance work
+- Find technical help
+
+Actions that require official systems are clearly labelled and point to an explanatory preview or official destination. No synthetic success message may imply that a real statutory action was performed.
+
+## 6. Information architecture
+
+### 6.1 Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Universal audience gateway and service discovery |
+| `/employee` | Employee hub containing the current Money Map entry state |
+| `/readiness` | Existing readiness check |
+| `/fix/:code` | Existing guided blocker correction |
+| `/claim/new` | Existing purpose and amount flow |
+| `/claim/:id` | Existing claim tracker |
+| `/claim/:id/explain` | Existing status and delay explanation |
+| `/pensioner` | Pension payment and Life Certificate hub |
+| `/pensioner/life-certificate` | Status, explanation, and assistance choices |
+| `/pensioner/payments` | Pension payment timeline and missing-payment branch |
+| `/pensioner/help` | Assisted, doorstep, office, and grievance options |
+| `/employer` | Employer task overview |
+| `/honesty` | Existing real-versus-simulated disclosure |
+
+The current `/` Money Map moves to `/employee`. Existing claim URLs remain unchanged. The new homepage must make the employee journey as easy to enter as it is today.
+
+### 6.2 Homepage hierarchy
+
+1. **Persistent trust strip** — "Independent hackathon prototype · Demo data · Not connected to EPFO."
+2. **Compact header** — PF Saathi identity, language, accessibility, and Help.
+3. **Orientation block** — "How can we help today?" with service search.
+4. **Audience selector** — Employee, Pensioner, Employer.
+5. **Selected-audience panel** — one status summary, primary tasks, and a dominant next action.
+6. **Shared help layer** — grievance help, helplines, office/doorstep assistance, and fraud guidance.
+7. **Service notices** — dated, static, readable items; never an autoplay carousel.
+8. **Trust footer** — honesty page, privacy boundary, accessibility statement, and official-link distinction.
+
+The homepage should feel like a well-organized public service desk, not a campaign landing page, an authenticated dashboard, or a directory of every EPFO document.
+
+## 7. Shared component model
+
+### `TrustBanner`
+
+Persistent, compact, and impossible to dismiss completely. It distinguishes demo data from official systems on every route.
+
+### `PublicHeader`
+
+Contains PF Saathi identity, language selection, accessibility controls, and Help. It must not reproduce EPFO's navigation hierarchy or official marks.
+
+### `AudienceSelector`
+
+Three large, accessible choices. It uses buttons or links with visible selected state, URL-compatible navigation, keyboard support, and text labels in addition to icons.
+
+### `ServiceSearch`
+
+Filters a static service catalog using human terms and known synonyms. Examples include "money," "withdraw," "pension stopped," "life certificate," "employee correction," and "challan." Search does not require a network request.
+
+### `RoleSummary`
+
+Displays one high-value status for the selected audience and one primary action. It must not show more than one dominant call to action.
+
+### `ServiceGrid`
+
+Displays role-specific tasks in priority order. Cards contain an action label and short outcome, not department names or form codes.
+
+### `StatusSummary`
+
+Uses text, icon, and colour together. Every status explains what it means, who owns the next step, and what the user can do.
+
+### `HelpRail`
+
+Collects official helplines, grievance guidance, office or doorstep support, and fraud warnings. On mobile it is a normal section, not a floating panel that obscures content.
+
+### `NoticeList`
+
+Shows dated notices in a stable list. No ticker, marquee, autoplay, or duplicated carousel content.
+
+## 8. Pensioner experience
+
+### 8.1 Pensioner hub
+
+The first screen shows:
+
+- Latest synthetic pension payment and date
+- Next expected payment state, without inventing a guaranteed date
+- Digital Life Certificate status
+- One clear action if attention is required
+- Links to PPO details, payment history, assisted service, and missing-payment help
+- A fraud warning stating that PF Saathi never asks for OTP, Aadhaar, bank credentials, or payment
+
+### 8.2 Life Certificate status
+
+The status screen must distinguish:
+
+- Verified and current
+- Submitted and awaiting update
+- Attention required
+- Status unavailable
+
+Each state provides:
+
+- Plain-language meaning
+- Last known update
+- Current owner: pensioner, bank, EPFO, or unknown
+- Safe next action
+- Three completion channels where applicable: digital face authentication, doorstep assistance, or in-person assistance
+
+PF Saathi explains and routes; it does not capture biometrics or claim that a certificate was submitted.
+
+### 8.3 Missing-payment branch
+
+The page shows a simple payment timeline, the latest confirmed event, current owner, and evidence available. If the exact cause is unknown, the interface must say so.
+
+The next-action ladder is:
+
+1. Verify the displayed synthetic payment and certificate state.
+2. Show the relevant official helpline or assisted channel.
+3. Generate an editable grievance draft from known facts only.
+4. Explain that PF Saathi does not submit the grievance.
+
+### 8.4 Caregiver-assisted mode
+
+Caregiver mode is a presentation preference, not account delegation. It may:
+
+- Increase type size and spacing
+- Replace compact layouts with sequential steps
+- Explain how a family member can assist at the device
+- Keep identifiers masked
+
+It may not create a share link, reveal full identifiers, store caregiver identity, or imply legal authorization.
+
+## 9. Visual system
+
+### 9.1 Direction
+
+The visual direction is **calm civic utility**: institutional enough to inspire confidence, warm enough to reduce anxiety, and restrained enough to remain usable under stress.
+
+### 9.2 Colour roles
+
+| Role | Proposed token | Use |
+| --- | --- | --- |
+| Civic blue | `#0B5CAD` | Navigation, primary actions, selected audience |
+| Deep navy | `#17324D` | Headings, amounts, high-contrast text |
+| Calm green | `#1D7A55` | Verified, completed, safe |
+| Warm amber | `#B76000` | Deadlines and fixable attention states |
+| Canvas | `#F4F7F5` | Page background |
+| Surface | `#FFFFFF` | Primary reading surfaces |
+| Ink | `#152033` | Body text |
+| Muted | `#566274` | Supporting copy |
+| Line | `#D8E1EC` | Dividers and boundaries |
+
+Exact combinations must be contrast-tested before implementation. Red is reserved for fraud or genuinely destructive outcomes, never routine clerical blockers. The current neon green becomes a restrained success accent rather than a dominant brand colour.
+
+### 9.3 Typography
+
+- Prefer locally available or self-hosted multilingual fonts that render English, Hindi, and Marathi clearly.
+- Avoid external runtime font dependencies so the offline demo remains stable.
+- Body copy begins at 16px; pensioner and caregiver modes use larger defaults.
+- Amounts and statuses receive strong hierarchy without oversized marketing typography.
+- Western Arabic numerals remain consistent across supported languages.
+
+### 9.4 Shape and depth
+
+- Moderate 12–16px radii for major surfaces
+- Rectangular controls with clear boundaries
+- Pills only for compact statuses, never for every label
+- Borders and spacing provide most hierarchy; shadows are shallow and rare
+- No decorative gradients, floating orbs, glass panels, stock imagery, or oversized hero illustration
+
+### 9.5 Motion
+
+- No motion is required to understand content.
+- Useful transitions may show state change, such as pending to verified.
+- Autoplay, parallax, continuous animation, and moving notices are prohibited.
+- `prefers-reduced-motion` removes all non-essential transitions.
+
+## 10. Interaction principles
+
+- Minimum 44px interactive targets and 56px primary actions.
+- One dominant action per section.
+- Visible focus states on all controls.
+- Audience selection is remembered locally, but the homepage remains reversible and shareable.
+- Service search works with keyboard and screen readers and announces result changes.
+- Colour never carries meaning alone.
+- The back path and current audience remain visible.
+- Important services do not hide inside hover states, accordions, or carousels.
+- The interface uses plain-language intentions rather than internal terms such as ECR or PPO where a simpler label is possible; unavoidable statutory terms receive an explanation.
+
+## 11. Data and state architecture
+
+### 11.1 Server-rendered content
+
+The homepage shell, audience descriptions, service catalog, notices, help information, and trust content render on the server. This protects first paint and keeps basic navigation useful without JavaScript.
+
+### 11.2 Client state
+
+Client-side state is limited to:
+
+- Current audience selection
+- Search query and filtered results
+- Language selection
+- Accessibility and caregiver preferences
+- Existing interactive demo journeys
+
+Only non-sensitive preferences may persist locally.
+
+### 11.3 Synthetic adapters
+
+The existing employee rules and mock records remain unchanged in authority. A separate pension adapter supplies synthetic payment, Life Certificate, and help states. It should expose a small interface such as:
+
+```ts
+interface PensionDemoAdapter {
+  getPensionSummary(pensionerId: string): Promise<PensionSummary>;
+  getLifeCertificateStatus(pensionerId: string): Promise<LifeCertificateStatus>;
+  getPaymentTimeline(pensionerId: string): Promise<PensionPayment[]>;
+}
+```
+
+The adapter returns facts. UI copy translates those facts but cannot invent payment dates, acceptance, or submission results.
+
+### 11.4 Service catalog
+
+The service catalog is static, typed data with:
+
+- Audience
+- Plain-language title
+- Description
+- Search synonyms
+- Destination
+- Availability: demo, information, or official external service
+- Safety note when relevant
+
+External destinations must be visually distinguishable and must not imply that PF Saathi owns them.
+
+## 12. Error and degraded states
+
+### Service unavailable
+
+Show the last known update, preserve local state, explain that the user's money is not changed by display availability, and provide an official alternative channel.
+
+### Offline
+
+Keep the service catalog, employee demo, pensioner demo, and trust content available after first load. Mark cached status clearly.
+
+### Unknown status
+
+Say what is known, what cannot be verified, who may own the next action, and the safest escalation. Never fill a gap with a generated explanation.
+
+### No search result
+
+Offer related services, audience switching, and human help. Never leave an empty result panel.
+
+### Retryable failure
+
+Preserve entered or selected demo state and provide a clear retry action.
+
+### Fraud risk
+
+Use a high-salience warning for OTP, credential, payment, or impersonation risks. This is one of the few places red may be appropriate.
+
+## 13. Accessibility and inclusion
+
+- Target WCAG 2.1 AA and GIGW 3.0 principles.
+- Semantic landmarks, headings, lists, and form labels.
+- Skip link and predictable focus order.
+- Touch targets at least 44px.
+- Text resize to 200% without content loss.
+- Contrast verified for normal, hover, focus, selected, disabled, success, and attention states.
+- English, Hindi, and Marathi content receives equal layout testing.
+- Pensioner screens use larger defaults, short steps, and visible assistance options.
+- Screen-reader announcements for search results and status changes.
+- Reduced-motion and reduced-transparency fallbacks.
+- No dependence on drag, hover, colour, or timed interaction.
+
+## 14. Privacy, trust, and safety
+
+- All people, identifiers, balances, payments, and certificates are synthetic.
+- Persistent "not connected to EPFO" labelling remains visible.
+- Full UAN, PPO, Aadhaar, PAN, bank account, phone number, credentials, biometrics, and OTPs are never requested or logged.
+- Official destinations are labelled before navigation.
+- Grievances and employer actions are drafted or explained, never submitted.
+- PF Saathi keeps its own identity and does not use official EPFO or Government of India marks.
+- The `/honesty` page explains every simulated and real capability.
+
+## 15. Implementation boundaries
+
+- Preserve existing employee behavior, routes, rules, and tests.
+- Move the current Money Map entry to `/employee` without duplicating its logic.
+- Prefer focused new components and CSS modules over adding another large layer to `globals.css`.
+- Do not refactor unrelated rules or flows.
+- Do not add a component library or decorative media.
+- Before code changes, read the installed Next.js version's relevant guides in `node_modules/next/dist/docs/` as required by `AGENTS.md`.
+
+## 16. Testing and success criteria
+
+### Automated
+
+- Existing 32 rules tests remain green.
+- Audience-to-service filtering tests.
+- Service-search synonym and no-result tests.
+- Pension status mapping and owner tests.
+- Unknown-status and unavailable-state tests.
+- Safety-copy tests for credentials, OTP, payment, and official-service boundaries.
+- Route and production-build validation.
+
+### Manual
+
+- 320px, 360px, 390px, tablet, and desktop layouts.
+- Keyboard-only navigation and visible focus.
+- Screen-reader landmark and status flow.
+- 200% text zoom.
+- English, Hindi, and Marathi overflow checks.
+- Reduced motion and high contrast.
+- Slow 3G and 4× CPU throttle.
+- Offline reload after first visit.
+- All empty, unknown, unavailable, and retry states.
+
+### Product outcomes
+
+- A visitor identifies their audience immediately.
+- A primary service is reachable within two interactions.
+- Employee and pensioner journeys work at 320px.
+- The homepage has one obvious primary action per selected audience.
+- No autoplay, ticker, or carousel is present.
+- No screen can reasonably be mistaken for a live official EPFO transaction.
+- The two-minute employee demo remains intact.
+
+## 17. Delivery sequence
+
+1. Introduce typed audience and service-catalog data.
+2. Build the shared public shell, trust banner, and audience selector.
+3. Replace `/` with the audience-first homepage and move the Money Map entry to `/employee`.
+4. Add service search and shared help/notice sections.
+5. Add pension fixtures, adapter, hub, Life Certificate, payment, and help routes.
+6. Add the employer overview.
+7. Add accessibility and caregiver preferences.
+8. Add tests, offline handling, performance checks, and final copy review.
+
+## 18. Approval record
+
+The user approved:
+
+- An independent, hackathon-safe PF Saathi identity
+- A homepage serving employees, pensioners, and employers
+- An audience-first service hub
+- A complete employee journey
+- A detailed pensioner journey
+- An employer service overview
+- The calm civic utility visual direction
+- The route, component, resilience, accessibility, and testing architecture in this document
