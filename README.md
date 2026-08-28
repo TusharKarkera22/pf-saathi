@@ -1,87 +1,177 @@
 # PF Saathi
 
-**PF Saathi makes PF money understandable before a worker gets stuck.**
+**The claim didn't fail. The explanation did.**
 
-An independent, mobile-first hackathon prototype that helps an Indian worker understand how much PF money may be available, find a claim blocker before submitting, and know what to do if a claim is delayed.
+A citizen-side rebuild of the EPFO claim journey, built around the three failures that
+broke after the **CITES 2.01 platform migration of 26 June 2026**.
 
-> Built for the **Build What Moves India** hackathon. This is not an official EPFO service and never connects to EPFO systems.
+> Built for the **Build What Moves India** hackathon. This is an independent prototype.
+> It is not an official EPFO service, it never connects to EPFO systems, and every member
+> record in it is synthetic.
 
-## The demo in one minute
+---
 
-Meet Rekha Pawar, a machine operator from Nashik. She needs money for her husband’s hospital procedure.
+## The problem
 
-1. PF Saathi shows that **₹2,32,500** is available in this synthetic scenario, while **₹77,500** remains protected and keeps earning.
-2. It finds the bank-name mismatch that could pause her claim before she submits it.
-3. It guides her through a plain-language claim choice and amount.
-4. It tracks the demo claim and exposes an escalation path after the 20-day window.
-5. It creates an editable grievance draft and makes the safety boundary explicit: help is free and no credentials are requested.
+In FY2022-23 EPFO rejected **24.93 lakh of 73.87 lakh** final-settlement claims — a 33.8%
+rejection rate — frequently over a single character in a name. The portal shows members a
+status string and nothing else: not what it means, not whose problem it is, not what to do next.
 
-## Why it matters
+Two things then happened in the same week of June 2026, pointing in opposite directions:
 
-PF status pages often tell workers that a claim is in progress without explaining the amount, the blocker, the likely next step, or what to do when time matters. PF Saathi is designed around five moments of clarity:
+| 26 June — the platform regressed | 29 June — the law gained teeth |
+| --- | --- |
+| CITES 2.01 rolled out. Claims froze in `Under Process` for 20–60 days, statuses moved backwards, old accounts vanished. | EPF, EPS and EDLI Schemes 2026 came into force: **3 days** to settle a compliant claim, a **20-day** outer limit, and **12% p.a. penal interest** payable to the member. |
 
-- **Know the amount** before starting.
-- **Fix the preventable issue** before submitting.
-- **See an expected date** before committing.
-- **Understand the tracking state** without jargon.
-- **Escalate with confidence** when a delay is no longer normal.
+EPFO's own officers wrote to the Labour Minister on 5 August 2026 that lakhs of auto claims
+were pending beyond 20 days *"with no explanation to either the subscribers or field offices."*
+Members acquired rights on 29 June that the system became less able to honour on 26 June.
+That gap is what this project addresses.
 
-## What works in this prototype
+---
 
-- Deterministic PF balance, ring-fence, blocker, lane, and TDS rules.
-- A complete mobile claim journey from readiness check through an escalation draft.
-- A consistent responsive interface with clear touch targets and reduced-motion support.
-- A dedicated honesty page that separates real rules from simulated EPFO records and claim events.
-- Synthetic data only. No OTP, password, Aadhaar, PAN, bank account, or live EPFO access is requested.
+## Three cases, three journeys
 
-## Run locally
+Each failure has its own signed-in persona, so the product can be walked end to end.
+
+### A — Money Trail · `/claim/PF-77104`
+**The only failure where the member believes they succeeded.** The portal says `Claim Settled`,
+the passbook agrees, and nothing reaches the bank. EPFO does not retry a failed credit — a
+bounced NEFT returns to its pool and stays there until the member chases it.
+
+The screen splits the single word "Settled" into the three events that must actually happen
+(approved → dispatched → credited), surfaces the **UTR** a bank branch needs to trace the payment,
+ranks the four documented bounce causes with the matching one lit, and — because the portal
+often refuses a grievance on a closed claim — generates the Regional Office email and RTI instead.
+
+### B — Statutory Clock · `/claim/PF-48291/escalate`
+**Past the legal deadline, with nobody obliged to explain.** Members escalate in the wrong order
+and fire every channel at once, which gets tickets merged and closed as duplicates.
+
+The screen counts against the real deadline from the 2026 Schemes, computes the **penal interest
+owed**, and unlocks one escalation rung at a time — RO email (day 7), EPFiGMS (day 20), CPGRAMS
+(day 30), DPG (day 45) — with an RTI running in parallel. Later rungs stay locked, with the reason
+shown. Every rung produces a finished, pre-filled letter citing the correct authority.
+
+### C — Reason Decoder · `/claim/PF-52310/why`
+**Rejected in a shorthand nobody translates.** The portal prints its internal remark verbatim and stops.
+
+The screen decodes eight real remark strings into plain language across three languages, names
+**who can actually clear it** (you, your employer, or EPFO), detects status running *backwards* and
+names it as known post-migration behaviour, and — where EPFO has already ruled a rejection invalid —
+quotes its own circular back. The demo case is a transfer refused for one day of service overlap,
+which EPFO's head office instructed all Regional Offices to stop rejecting on **20 May 2025**.
+
+---
+
+## Demonstrator logins
+
+All synthetic. Listed on the sign-in page and pre-fillable with one click.
+
+| Email | Case | What you see |
+| --- | --- | --- |
+| `ramesh@demo.pfsaathi.in` | A | Portal says Settled, bank got nothing |
+| `rekha@demo.pfsaathi.in` | B | 28 days in Under Process, past the 20-day limit |
+| `imran@demo.pfsaathi.in` | C | Transfer rejected on a withdrawn rule |
+
+Password for all three: `SaathiDemo2026`
+
+Sign-up also works; a self-registered account gets an honest empty state rather than
+another member's balance.
+
+---
+
+## Design principles
+
+Six rules held to on every screen, each a response to something a real member reported:
+
+1. **Lead with the contradiction** — show what the portal claims beside what actually happened.
+2. **Never end on a diagnosis** — every problem screen ends in a finished letter, pre-filled.
+3. **Name the owner** — you, your employer, or EPFO. Members stall because nobody says.
+4. **Quote the system verbatim** — show the real status string, then translate. Never paraphrase evidence.
+5. **One next step, not five** — sequence beats completeness; locked rungs stop self-harm.
+6. **Say what is real** — synthetic data is labelled, documented facts are cited.
+
+Accessibility is treated as product, not polish: skip-to-content, text resizing that persists,
+read-aloud for low-literacy members, 44px touch targets, reduced-motion support, and
+English / हिन्दी / मराठी throughout.
+
+---
+
+## Running it
 
 ```bash
 npm install
+cp .env.example .env.local     # add your Supabase URL and publishable key
 npm run dev
 ```
 
-Then open the local URL printed by Next.js.
+`.env.local` needs:
 
-### Verify
+```
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
+
+Supabase provides email/password auth and a `profiles` table (RLS on, one policy set per
+member) whose `persona` column selects which demonstrator dataset a member sees. Route
+gating lives in `src/proxy.ts` — Next.js 16 renamed the `middleware` convention to `proxy`.
 
 ```bash
-npm test
+npm test          # 137 tests
 npm run build
 ```
 
-The rules suite currently contains 32 tests.
+---
 
-## Tech
+## How it is built
 
-- Next.js App Router, React, and TypeScript
-- Pure TypeScript rules engine in `src/rules/`
-- Vitest for deterministic money and eligibility tests
-- Lucide icons and native CSS for a small mobile-first interface
+Decisions that affect money, deadlines or eligibility live in deterministic, tested code —
+never in a component.
 
-## Project map
+| Module | Responsibility |
+| --- | --- |
+| `src/rules/payment.ts` | Payment legs, bounce causes, transit-vs-bounce verdict |
+| `src/rules/sla.ts` | Statutory clock, escalation ladder, penal interest |
+| `src/rules/reasons.ts` | Eight rejection codes, owner mapping, status-regression detection |
+| `src/rules/blockers.ts` | Ten pre-submission blockers |
+| `src/lib/letters.ts` | Six statutory letters, pre-filled from the live claim record |
 
-```text
-src/app/                 App routes and shared interface components
-src/rules/               Deterministic claim, blocker, money, lane, and TDS rules
-src/rules/__tests__/     Rules-engine tests
-docs/                    Product and build documentation
-.codex/                  Portable Codex collaboration notes
-AGENTS.md                Repository instructions for coding agents
-```
+Next.js 16 App Router · Supabase auth · Vitest.
 
-## Documentation
+---
 
-- [Complete build specification](docs/PF-SAATHI-BUILD-SPEC.md)
-- [Codex collaboration guide](.codex/README.md)
-- [Agent instructions](AGENTS.md)
+## What is real, and what is simulated
 
-## Built with Codex
+The app carries this same disclosure at **`/honesty`**, so it can be checked mid-demo.
 
-PF Saathi was developed collaboratively with OpenAI Codex. The checked-in `.codex/README.md` and `AGENTS.md` give another contributor the project context, commands, product guardrails, and a safe starting point for continuing the work.
+**Documented and cited** — the 20-day limit and 12% penal interest (Schemes 2026, in force
+29 June 2026); the EPF Officers' Association letter of 5 August 2026; the service-overlap
+circular of 20 May 2025; the 33.8% rejection rate; every portal status and rejection string
+shown; that EPFO does not retry a failed credit.
 
-Using an AI coding assistant does not change the product’s safety boundary: rule calculations remain deterministic and tested, and all visible member and claim data is synthetic.
+**Synthetic** — all three members and their UANs, every claim ID, amount, date, bank account
+and UTR. There is no live EPFO connection and no real member data is held anywhere.
 
-## Important safety boundary
+The member reports shown on the case pages are real, public r/EPFO posts, reproduced unedited
+with their authors credited.
 
-PF Saathi is an independent demonstrator. It does **not** file claims, access EPFO accounts, or represent any government authority. Any real deployment would need consent-led integrations, privacy review, accessibility testing, and official data contracts.
+---
+
+## Not built, deliberately
+
+**EPS-95 higher pension.** Two independent evidence harvests returned zero first-person cases
+of higher-pension processing delay. We do not build on evidence we do not have.
+
+## Next
+
+Death and nominee claims (the most acute failure in the corpus, and the least served) ·
+Joint Declaration tracking · a warning for the agent-call data leak · a penal-interest ledger.
+
+---
+
+## Contributing
+
+`AGENTS.md` carries the project-level development instructions. `.codex/` documents how to
+continue this work with Codex under the same guardrails. `docs/PF-SAATHI-BUILD-SPEC.md` holds
+the original product brief and evidence base.
