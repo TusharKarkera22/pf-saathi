@@ -1,28 +1,105 @@
 'use client';
 
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import {
+  CheckCircle2,
+  Copy,
+  Scale,
+  ShieldCheck,
+  ExternalLink,
+  Sparkles,
+  AlertTriangle,
+} from 'lucide-react';
 import { AppShell } from '../../../_components/app-shell';
 import { BackLink } from '../../../_components/back-link';
-
-const draft = 'My PF advance claim PF-48291 was submitted on 21 August 2026 and is still unresolved after 20 days. Please review the claim, share any pending requirement, and arrange settlement. Under the EPF Scheme 2026, complete claims should be settled within 20 days. Please also review the applicable 12% penal-interest provision.';
+import { useLanguage } from '../../../_components/language-context';
 
 export default function ExplainPage() {
+  const { t, language } = useLanguage();
   const [copied, setCopied] = useState(false);
+
+  const grievanceDraft = t.grievanceDraftText;
+
   const copyDraft = async () => {
-    await navigator.clipboard?.writeText(draft).catch(() => undefined);
-    setCopied(true);
+    try {
+      await navigator.clipboard.writeText(grievanceDraft);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
+    } catch {
+      setCopied(true);
+    }
   };
-  return <AppShell>
-    <section className="journey-hero alert-hero"><BackLink href="/claim/PF-48291" label="Back to tracker" /><p className="eyebrow">You deserve a clear answer</p><h1>Day 21. You can follow up now.</h1><p>A complete claim has a 20-day legal deadline. This is not your fault.</p></section>
-    <section className="content flow-content">
-      <section className="legal-card"><span>12%</span><div><strong>Penal interest may apply.</strong><p>If the delay is unjustified, it is recoverable from the responsible officer, not from you.</p></div></section>
-      <div className="draft-head"><div><p className="eyebrow">Your grievance is ready</p><strong>Clear, factual, editable</strong></div><span className="ai-chip">AI explained</span></div>
-      <textarea aria-label="Editable grievance draft" defaultValue={draft} rows={7} />
-      <button className="primary-action button-action" type="button" onClick={copyDraft}>{copied ? 'Copied to clipboard' : 'Copy grievance text'} {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}</button>
-      <div className="free-warning"><span><Check aria-hidden="true" /></span><p><strong>This is free.</strong> Never pay anyone to do this for you.</p></div>
-      <Link className="quiet-link" href="/honesty">See what is real and mocked</Link>
-    </section>
-  </AppShell>;
+
+  return (
+    <AppShell>
+      <section className="journey-hero alert-hero">
+        <BackLink href="/claim/PF-48291" label="Back to tracker" />
+        <p className="eyebrow">{language === 'hi' ? 'नागरिक अधिकार व समाधान' : language === 'mr' ? 'नागरिक हक्क व उपाय' : 'Statutory Rights & Escalation'}</p>
+        <h1>{t.explainTitle}</h1>
+        <p>{t.explainSubtitle}</p>
+      </section>
+
+      <section className="content">
+        {/* Statutory 12% Penal Interest Card */}
+        <section className="legal-card">
+          <span>12%</span>
+          <div>
+            <strong>{t.penalInterestTitle}</strong>
+            <p>{t.penalInterestDesc}</p>
+          </div>
+        </section>
+
+        {/* Grievance Draft Box */}
+        <div className="draft-head">
+          <div>
+            <p className="eyebrow">{t.grievanceReady}</p>
+            <strong className="text-slate-900 text-sm">{language === 'hi' ? 'तथ्यात्मक, स्पष्ट व संपादन योग्य' : language === 'mr' ? 'स्पष्ट, अचूक व संपादन करण्यायोग्य' : 'Factual, Plain Language & Editable'}</strong>
+          </div>
+          <span className="ai-chip flex items-center gap-1">
+            <Sparkles className="w-3 h-3" /> {language === 'hi' ? 'एआई सहायता' : language === 'mr' ? 'एआय मदत' : 'AI Drafted'}
+          </span>
+        </div>
+
+        <textarea
+          aria-label="Editable grievance draft"
+          className="grievance-textarea"
+          defaultValue={grievanceDraft}
+          rows={6}
+        />
+
+        <button
+          className="primary-action"
+          type="button"
+          onClick={copyDraft}
+        >
+          <span>{copied ? t.copied : t.copyGrievance}</span>
+          {copied ? <CheckCircle2 className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5" />}
+        </button>
+
+        {/* Direct Link to Official EPFiGMS */}
+        <a
+          href="https://epfigms.gov.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="secondary-action-btn"
+        >
+          <span>{language === 'hi' ? 'आधिकारिक EPFiGMS पोर्टल पर शिकायत दर्ज करें' : language === 'mr' ? 'अधिकृत EPFiGMS पोर्टलवर तक्रार नोंदवा' : 'File on Official EPFiGMS Portal'}</span>
+          <ExternalLink className="w-4 h-4 text-slate-500" />
+        </a>
+
+        {/* Free Assistance Notice */}
+        <div className="free-warning">
+          <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+          <p>
+            <strong>{t.freeServiceNotice}</strong>
+          </p>
+        </div>
+
+        <Link className="quiet-link" href="/honesty">
+          {language === 'hi' ? 'पारदर्शिता व नियम विवरण देखें' : language === 'mr' ? 'पारदर्शकता व नियम तपशील पहा' : 'See what is real and safely simulated'}
+        </Link>
+      </section>
+    </AppShell>
+  );
 }

@@ -1,27 +1,91 @@
 'use client';
 
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { useState } from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { CheckCircle2, Sparkles, ArrowRight, ShieldCheck, Check } from 'lucide-react';
 import { AppShell } from '../../_components/app-shell';
 import { BackLink } from '../../_components/back-link';
 import { DirectionalIcon } from '../../_components/directional-icon';
+import { useLanguage } from '../../_components/language-context';
 
 export default function FixNamePage() {
+  const { t, language } = useLanguage();
   const [fixed, setFixed] = useState(false);
-  return <AppShell>
-    <section className="journey-hero"><BackLink href="/readiness" label="Back to record check" /><p className="eyebrow">One small fix</p><h1>Your name needs to match</h1><p>It’s common. It’s not your fault. We’ll make the next step clear.</p></section>
-    <section className="content flow-content">
-      <div className="match-card">
-        <div className="match-label"><span>PF record</span><span className="match-ok">Matches Aadhaar</span></div>
-        <strong>REKHA PAWAR</strong>
-        <div className="match-divider" />
-        <div className="match-label"><span>Bank record</span><span className="match-warn">Needs a match</span></div>
-        <strong>REKHA S PAWAR</strong>
-      </div>
-      {fixed ? <div className="success-reveal"><span><Check aria-hidden="true" /></span><div><strong>Rejection risk: HIGH → LOW</strong><p>Your details are ready for this demo claim.</p></div></div> : <div className="soft-note"><span><Sparkles aria-hidden="true" /></span><p>In the real service, you would update the name with your bank or through the PF portal. This safe demo simulates that correction.</p></div>}
-      {!fixed ? <button className="primary-action button-action" type="button" onClick={() => setFixed(true)}>Match my details <DirectionalIcon /></button> : <Link className="primary-action" href="/claim/new">Choose why you need money <DirectionalIcon /></Link>}
-      <Link className="quiet-link" href="/readiness">Back to my record</Link>
-    </section>
-  </AppShell>;
+
+  return (
+    <AppShell>
+      <section className="journey-hero">
+        <BackLink href="/readiness" label="Back to record check" />
+        <p className="eyebrow">{language === 'hi' ? '1 छोटा सुधार' : language === 'mr' ? '१ छोटी दुरुस्ती' : 'One Simple Fix'}</p>
+        <h1>{t.fixTitle}</h1>
+        <p>{t.fixSubtitle}</p>
+      </section>
+
+      <section className="content">
+        {/* Visual Record Matcher Card */}
+        <div className="match-card">
+          <div className="match-label">
+            <span>{t.pfRecord}</span>
+            <span className="match-ok flex items-center gap-1">
+              <Check className="w-3 h-3" /> {t.matchesAadhaar}
+            </span>
+          </div>
+          <strong>REKHA PAWAR</strong>
+
+          <div className="match-divider" />
+
+          <div className="match-label">
+            <span>{t.bankRecord}</span>
+            <span className={fixed ? 'match-ok flex items-center gap-1' : 'match-warn'}>
+              {fixed ? <><Check className="w-3 h-3" /> {language === 'hi' ? 'मिलान सत्यापित' : language === 'mr' ? 'सत्यापित' : 'Matched'}</> : t.needsMatch}
+            </span>
+          </div>
+          <strong>{fixed ? 'REKHA PAWAR (Self-Declared)' : 'REKHA S PAWAR'}</strong>
+        </div>
+
+        {/* Success / Info Reveal */}
+        {fixed ? (
+          <div className="success-reveal">
+            <span><CheckCircle2 className="w-4 h-4" /></span>
+            <div>
+              <strong>{t.riskReduced}</strong>
+              <p>{t.riskReducedDetail}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="soft-note">
+            <Sparkles className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+            <p>
+              {language === 'hi'
+                ? 'वास्तविक सेवा में, ईपीएफओ के 96% नाम सुधार अब ऑनलाइन जॉइंट डिक्लेरेशन से तुरंत हो जाते हैं। यह सुरक्षित डेमो उसी प्रक्रिया को दर्शाता है।'
+                : language === 'mr'
+                ? 'प्रत्यक्षात, ईपीएफओच्या ९६% दुरुस्त्या आता ऑनलाइन होतात. हे प्रात्यक्षिक तीच प्रक्रिया दाखवते.'
+                : 'In live EPFO services, 96% of minor name mismatches can be resolved digitally via Joint Declaration. This demo simulates that instant match.'}
+            </p>
+          </div>
+        )}
+
+        {/* Interactive Action Button */}
+        {!fixed ? (
+          <button
+            className="primary-action"
+            type="button"
+            onClick={() => setFixed(true)}
+          >
+            <span>{t.matchDetailsBtn}</span>
+            <DirectionalIcon />
+          </button>
+        ) : (
+          <Link className="primary-action" href="/claim/new">
+            <span>{t.choosePurposeBtn}</span>
+            <DirectionalIcon />
+          </Link>
+        )}
+
+        <Link className="quiet-link" href="/readiness">
+          {t.backToRecord}
+        </Link>
+      </section>
+    </AppShell>
+  );
 }

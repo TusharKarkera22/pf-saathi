@@ -12,3 +12,23 @@ export const rekha: Member = {
   identityStrings: { nameOnEpfo: 'REKHA PAWAR', nameOnAadhaar: 'REKHA PAWAR', nameOnBank: 'REKHA S PAWAR', nameOnPan: 'REKHA PAWAR', dobOnEpfo: '1992-04-12', dobOnAadhaar: '1992-04-12' },
   panSeeded: true, uanCount: 1, totalServiceMonths: 108, monthsUnemployed: 0,
 };
+
+/**
+ * Case B — a claim stranded in "Under Process" with no explanation.
+ *
+ * Dated to mirror the documented CITES 2.01 cohort: submitted in the first
+ * week of July 2026, last moved mid-July, still unexplained at the end of
+ * August. Real r/EPFO reports from this window sat at 35, 42 and 60 days.
+ */
+export const rekhaClaim = {
+  claimId: 'PF-48291',
+  form: 'Form 31',
+  purpose: 'Education advance',
+  amount: 85000,
+  submittedAt: '2026-07-31',
+  lastMovementAt: '2026-08-05',
+  portalStatus: 'Under Process',
+  office: 'Pune',
+  /** Nothing has been communicated — the defining feature of this failure. */
+  deficiencyMemoReceived: false,
+};

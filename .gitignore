@@ -6,3 +6,9 @@ next-env.d.ts
 *.local
 *.tsbuildinfo
 .worktrees/
+
+# local env
+.env*.local
+
+# macOS
+.DS_Store

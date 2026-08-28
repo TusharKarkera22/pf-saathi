@@ -71,3 +71,39 @@ export interface Claim {
   submittedAt: string;
   elapsedDays: number;
 }
+
+/* ---------- Case A: the payment leg (approved → dispatched → credited) ----------
+   The portal collapses these three events into the single word "Settled",
+   which is why a bounced credit is invisible to the member. */
+export type PaymentLegState = 'DONE' | 'CURRENT' | 'FAILED' | 'PENDING';
+export type BounceCause =
+  | 'IFSC_STALE_AFTER_MERGER'
+  | 'ACCOUNT_CLOSED'
+  | 'NAME_MISMATCH_AT_BANK'
+  | 'ACCOUNT_DORMANT';
+
+export interface BankOnRecord {
+  bankName: string;
+  ifsc: string;
+  maskedAccount: string;
+}
+
+export interface PaymentTrail {
+  claimId: string;
+  form: string;
+  purpose: string;
+  amount: number;
+  submittedAt: string;
+  approvedAt: string | null;
+  dispatchedAt: string | null;
+  utr: string | null;
+  bouncedAt: string | null;
+  creditedAt: string | null;
+  /** Verbatim string the EPFO portal displays to the member. */
+  portalStatus: string;
+  /** The portal refuses a fresh grievance once a claim reads as closed. */
+  grievanceBlocked: boolean;
+  bankOnRecord: BankOnRecord;
+  bankActual: BankOnRecord | null;
+  mergerNote: string | null;
+}
