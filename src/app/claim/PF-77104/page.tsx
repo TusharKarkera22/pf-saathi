@@ -18,6 +18,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { AppShell } from '../../_components/app-shell';
+import { RealPost } from '../../_components/real-post';
 import { useLanguage } from '../../_components/language-context';
 import { ramesh, rameshTrail, DEMO_TODAY } from '../../_data/ramesh';
 import {
@@ -358,7 +359,19 @@ UAN: ${ramesh.maskedUan}`;
         </div>
       </section>
 
-          <section className="trail-honesty">
+          <RealPost
+        src="/evidence/not-credited-impossible-rich.jpeg"
+        width={1012}
+        height={415}
+        title="Claim Approved, but Settlement Not Received"
+        author="Impossible_Rich_5431"
+        ago="1mo ago"
+        upvotes={6}
+        comments={19}
+        quote="My claim for form 31 was approved on 21 July everywhere including passbook and service history still the credit in bank account is not seen and cannot even register grievance what to do?"
+      />
+
+      <section className="trail-honesty">
         <FileText className="w-4 h-4 shrink-0" />
         <p>
           Demonstrator built on a synthetic member record. The failure pattern, the bank merger, the no-retry

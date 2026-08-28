@@ -6638,3 +6638,107 @@ button {
   border-radius: var(--radius-full);
   padding: 2px 8px;
 }
+
+/* ============================================================
+   REAL POST — a public report of the same failure
+   Shown unedited, with the author credited. Tells the member they
+   are not alone, and shows a judge the case came from evidence.
+   ============================================================ */
+.rp {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 34px;
+  padding-top: 34px;
+  border-top: 1px solid var(--epfo-border);
+}
+
+.rp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--epfo-text-subtle);
+}
+
+.rp-title {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--epfo-text-main);
+  margin: 0;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.rp-quote {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--epfo-text-muted);
+  font-style: italic;
+  margin: 0;
+  max-width: 62ch;
+  padding-left: 16px;
+  border-left: 3px solid var(--epfo-border-dark);
+}
+
+/* The screenshot is dark-mode Reddit, so give it a dark mount rather than
+   floating it on the light page. */
+.rp-figure {
+  margin: 6px 0 0;
+  background: #0f1113;
+  border: 1.5px solid #23272b;
+  border-radius: 16px;
+  padding: 10px;
+  overflow: hidden;
+  max-width: 660px;
+}
+
+.rp-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.rp-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 660px;
+}
+
+.rp-src {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--epfo-text-subtle);
+}
+
+.rp-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--epfo-text-muted);
+}
+
+.rp-counts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rp-note {
+  font-size: 0.78rem;
+  color: var(--epfo-text-subtle);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 60ch;
+}

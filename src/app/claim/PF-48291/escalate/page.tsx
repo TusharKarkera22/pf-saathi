@@ -14,6 +14,7 @@ import {
   Scale,
 } from 'lucide-react';
 import { AppShell } from '../../../_components/app-shell';
+import { RealPost } from '../../../_components/real-post';
 import { useLanguage } from '../../../_components/language-context';
 import { rekha, rekhaClaim } from '../../../_data/rekha';
 import { DEMO_TODAY } from '../../../_data/ramesh';
@@ -316,6 +317,18 @@ export default function EscalatePage() {
           </div>
         </aside>
       </div>
+
+      <RealPost
+        src="/evidence/under-process-ysr065.jpeg"
+        width={893}
+        height={815}
+        title={'EPFO claim stuck on "Under Processing" for 20+ days after a month. Is this normal?'}
+        author="ysr065"
+        ago="23d ago"
+        upvotes={10}
+        comments={32}
+        quote="For the last 20+ days, the status has been stuck at Claim is Under Processing with absolutely no movement. I'm honestly at my breaking point."
+      />
 
       <section className="trail-honesty">
         <FileText className="w-4 h-4 shrink-0" />
