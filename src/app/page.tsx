@@ -76,6 +76,48 @@ const UPDATES = [
   },
 ];
 
+/* The real epfo.gov.in gives this slot to "EPFO and You" — a grid of tasks
+   (Activate UAN, View Passbook, Update KYC…). Members do not arrive with a
+   task, they arrive with a symptom, so the grid is keyed on what went wrong
+   rather than on which form clears it. The fourth card is a failure we have
+   not built for; it stays visible because hiding it would be the same
+   silence this project is about. */
+const SYMPTOMS = [
+  {
+    Icon: BadgeAlert,
+    tone: 'crimson',
+    href: '/claim/PF-77104',
+    en: { tag: 'Case A', title: 'The portal says Settled. Nothing reached my bank.', body: 'EPFO does not retry a failed credit. We split “Settled” into approved, dispatched and credited, and surface the UTR your branch needs.', cta: 'Trace the money' },
+    hi: { tag: 'केस A', title: 'पोर्टल पर “Settled” है, बैंक में कुछ नहीं आया।', body: 'फेल हुआ भुगतान EPFO दोबारा नहीं भेजता। हम “Settled” को स्वीकृत, भेजा गया और जमा — तीन चरणों में बाँटते हैं और UTR दिखाते हैं।', cta: 'पैसा ट्रैक करें' },
+    mr: { tag: 'केस A', title: 'पोर्टल “Settled” दाखवते, बँकेत काहीच आले नाही.', body: 'अयशस्वी पेमेंट EPFO पुन्हा पाठवत नाही. आम्ही “Settled” चे तीन टप्पे दाखवतो आणि UTR देतो.', cta: 'पैसे शोधा' },
+  },
+  {
+    Icon: Clock,
+    tone: 'amber',
+    href: '/claim/PF-48291/escalate',
+    en: { tag: 'Case B', title: 'Stuck on Under Process, past the 20-day limit.', body: 'The 2026 Schemes give you a deadline and 12% penal interest. We count the days, compute what you are owed, and unlock one escalation at a time.', cta: 'Start the clock' },
+    hi: { tag: 'केस B', title: '20 दिन बीत गए, अब भी “Under Process”।', body: '2026 की योजनाएँ समय-सीमा और 12% दंड ब्याज देती हैं। हम दिन गिनते हैं, राशि जोड़ते हैं और एक-एक कदम खोलते हैं।', cta: 'घड़ी शुरू करें' },
+    mr: { tag: 'केस B', title: '२० दिवस उलटले, तरी “Under Process”.', body: '२०२६ च्या योजना मुदत आणि १२% दंड व्याज देतात. आम्ही दिवस मोजतो आणि एक-एक पायरी उघडतो.', cta: 'घड्याळ सुरू करा' },
+  },
+  {
+    Icon: HelpCircle,
+    tone: 'indigo',
+    href: '/claim/PF-52310/why',
+    en: { tag: 'Case C', title: 'Rejected — and the reason makes no sense.', body: 'Eight real remark strings decoded into plain language, with the person who can actually clear it named. One of them EPFO itself withdrew in May 2025.', cta: 'Decode the reason' },
+    hi: { tag: 'केस C', title: 'क्लेम रिजेक्ट — कारण समझ नहीं आया।', body: 'आठ असली रिमार्क सरल भाषा में, और यह भी कि इसे कौन ठीक कर सकता है। इनमें से एक कारण EPFO ने मई 2025 में वापस ले लिया था।', cta: 'कारण समझें' },
+    mr: { tag: 'केस C', title: 'क्लेम नाकारला — कारण कळत नाही.', body: 'आठ खरी रिमार्क सोप्या भाषेत, आणि हे कोण दुरुस्त करू शकते तेही. यातले एक कारण EPFO ने मे २०२५ मध्ये मागे घेतले होते.', cta: 'कारण समजून घ्या' },
+  },
+  {
+    Icon: Heart,
+    tone: 'slate',
+    href: '/honesty',
+    unbuilt: true,
+    en: { tag: 'Not built yet', title: 'A nominee claiming after a death.', body: 'The most acute failure we found, and the least served anywhere. We have not built it, and we would rather say so here than let this page imply otherwise.', cta: 'What else we did not build' },
+    hi: { tag: 'अभी नहीं बना', title: 'मृत्यु के बाद नामांकित व्यक्ति का क्लेम।', body: 'हमें मिली सबसे गंभीर समस्या, और सबसे कम हल की गई। हमने इसे नहीं बनाया — यह छिपाने से बेहतर है कि कह दें।', cta: 'और क्या नहीं बनाया' },
+    mr: { tag: 'अद्याप बनवले नाही', title: 'मृत्यूनंतर नॉमिनीचा क्लेम.', body: 'आम्हाला सापडलेली सर्वात गंभीर अडचण, आणि सर्वात दुर्लक्षित. आम्ही ती बनवलेली नाही — लपवण्यापेक्षा सांगणे बरे.', cta: 'आणखी काय बनवले नाही' },
+  },
+] as const;
+
 export default function MedicareStyleEpfoLandingPage() {
   const { t, language } = useLanguage();
   const [isJargonOpen, setIsJargonOpen] = useState(false);
@@ -129,75 +171,159 @@ export default function MedicareStyleEpfoLandingPage() {
             </Link>
           </div>
 
-          {/* 3-Card Visual Showcase Gallery */}
-          <div className="med-gallery-grid">
-            {/* Left Card: Workforce / KYC Member */}
-            <div className="med-gallery-card left photo">
-              <Image
-                src="/assets/hero-worker.jpg"
-                alt="Factory employee covered by EPF"
-                fill
-                sizes="(min-width: 768px) 25vw, 100vw"
-                className="med-gallery-photo"
-              />
-              <div className="med-gallery-overlay">
-                <strong>{language === 'hi' ? 'संगठित कामगार' : language === 'mr' ? 'संघटित कामगार' : 'Organized Workforce'}</strong>
-                <p>{language === 'hi' ? '100% आधार व बैंक सत्यापित' : language === 'mr' ? '१००% आधार व बँक सत्यापित' : '100% Aadhaar & Bank KYC'}</p>
-                <div className="med-pill-tag green">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>9 Yrs Tenure · Ready</span>
-                </div>
+        </section>
+
+        {/* 2.5 WHAT WENT WRONG — the wayfinding slot epfo.gov.in gives to
+             "EPFO and You", keyed on symptoms instead of forms. */}
+        <section className="sym-section" aria-labelledby="sym-heading">
+          <div className="sym-head">
+            <span className="sym-eyebrow">
+              {language === 'hi' ? 'शुरुआत यहाँ से' : language === 'mr' ? 'इथून सुरुवात' : 'Start here'}
+            </span>
+            <h2 className="sym-heading" id="sym-heading">
+              {language === 'hi'
+                ? 'आपके साथ क्या हुआ?'
+                : language === 'mr'
+                ? 'तुमच्यासोबत काय झाले?'
+                : 'What went wrong?'}
+            </h2>
+            <p className="sym-sub">
+              {language === 'hi'
+                ? 'फॉर्म के नाम से नहीं — जो दिक्कत आ रही है, उससे शुरू करें।'
+                : language === 'mr'
+                ? 'फॉर्मच्या नावाने नाही — जी अडचण येत आहे तिथून सुरुवात करा.'
+                : 'Not by the name of a form. By the thing that actually happened to you.'}
+            </p>
+          </div>
+
+          <div className="sym-grid">
+            {SYMPTOMS.map((s) => {
+              const copy = s[language as 'en' | 'hi' | 'mr'] ?? s.en;
+              return (
+                <Link
+                  key={s.href + copy.tag}
+                  href={s.href}
+                  className={`sym-card ${s.tone}${'unbuilt' in s && s.unbuilt ? ' unbuilt' : ''}`}
+                >
+                  <span className="sym-tag">{copy.tag}</span>
+                  <s.Icon className="sym-icon" aria-hidden="true" />
+                  <h3 className="sym-title">{copy.title}</h3>
+                  <p className="sym-body">{copy.body}</p>
+                  <span className="sym-cta">
+                    {copy.cta}
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* EPFO's own FAQ asks this question. It does not answer it. */}
+          <div className="sym-faq">
+            <div className="sym-faq-q">
+              <HelpCircle className="w-4 h-4" aria-hidden="true" />
+              <div>
+                <span className="sym-faq-label">
+                  {language === 'hi' ? 'epfo.gov.in के अपने FAQ से' : language === 'mr' ? 'epfo.gov.in च्या स्वतःच्या FAQ मधून' : 'From the FAQ on epfo.gov.in'}
+                </span>
+                <p className="sym-faq-text">
+                  &ldquo;In case the PF amount is not settled within 20 days to whom the matter is to be reported?&rdquo;
+                </p>
               </div>
             </div>
-
-            {/* Center Wide Hero Card: Family Protection & Auto-Settlement */}
-            <div className="med-gallery-card center">
-              <Image
-                src="/assets/hero-service.jpg"
-                alt="EPFO officer assisting a member at a service centre"
-                fill
-                priority
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="med-gallery-photo"
-              />
-              <div className="med-gallery-center-content">
-                <div className="med-floating-badge top-right">
-                  <Zap className="w-3.5 h-3.5 text-amber-500" />
-                  <span>100% Fast Response (72h)</span>
-                </div>
-                <div className="med-center-visual-badge">
-                  <EpfoLogo size={44} />
-                  <div className="med-center-badge-text">
-                    <strong>{language === 'hi' ? '₹5 लाख तक स्वतः निपटान' : language === 'mr' ? '₹५ लाख थेट ऑटो-मंजुरी' : '₹5L Fast-Lane Settlement'}</strong>
-                    <span>{language === 'hi' ? 'चिकित्सा, आवास व शिक्षा अग्रिम' : language === 'mr' ? 'वैद्यकीय व गृहनिर्माण अ‍ॅडव्हान्स' : 'Medical, Housing & Education advances'}</span>
-                  </div>
-                </div>
-                <div className="med-floating-badge bottom-left">
-                  <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>8.25% Annual Compounding</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Card: Senior Pensioner / Prayaas */}
-            <div className="med-gallery-card right photo">
-              <Image
-                src="/assets/hero-pensioner.jpg"
-                alt="EPS-95 pensioner"
-                fill
-                sizes="(min-width: 768px) 25vw, 100vw"
-                className="med-gallery-photo"
-              />
-              <div className="med-gallery-overlay">
-                <strong>{language === 'hi' ? 'पेंशनभोगी (EPS-95)' : language === 'mr' ? 'पेन्शनधारक (EPS-95)' : 'EPS-95 Pensioners'}</strong>
-                <p>{language === 'hi' ? 'प्रयास: पहले दिन ही पीपीओ' : language === 'mr' ? 'प्रयास: पहिल्याच दिवशी पीपीओ' : 'Prayaas: Day-1 PPO Handover'}</p>
-                <div className="med-pill-tag amber">
-                  <Star className="w-3 h-3" />
-                  <span>78 Lakh Beneficiaries</span>
-                </div>
+            <div className="sym-faq-a">
+              <p>
+                {language === 'hi'
+                  ? 'उनका पोर्टल यह सवाल पूछता है। हमारा जवाब देता है — किस अधिकारी को, किस क्रम में, किस पते पर, और आपको कितना दंड ब्याज मिलना चाहिए।'
+                  : language === 'mr'
+                  ? 'त्यांचे पोर्टल हा प्रश्न विचारते. आमचे उत्तर देते — कोणत्या अधिकाऱ्याला, कोणत्या क्रमाने, कोणत्या पत्त्यावर, आणि तुम्हाला किती दंड व्याज मिळावे.'
+                  : 'Their portal asks the question. Ours answers it — which officer, in what order, at which address, and what penal interest you are owed.'}
+              </p>
+              <div className="sym-faq-links">
+                <Link href="/claim/PF-48291/escalate" className="sym-faq-btn primary">
+                  {language === 'hi' ? 'एस्केलेशन क्रम देखें' : language === 'mr' ? 'एस्केलेशन क्रम पाहा' : 'See the escalation ladder'}
+                  <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <Link href="/offices" className="sym-faq-btn">
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                  {language === 'hi' ? 'अपना EPFO कार्यालय खोजें' : language === 'mr' ? 'तुमचे EPFO कार्यालय शोधा' : 'Find your EPFO office'}
+                </Link>
               </div>
             </div>
           </div>
+        </section>
+
+        {/* The gallery follows the question rather than preceding it: a member
+           should meet their own problem before they meet our photography. */}
+        <section className="med-gallery-section">
+            <div className="med-gallery-grid">
+              {/* Left Card: Workforce / KYC Member */}
+              <div className="med-gallery-card left photo">
+                <Image
+                  src="/assets/hero-worker.jpg"
+                  alt="Factory employee covered by EPF"
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 25vw, 100vw"
+                  className="med-gallery-photo"
+                />
+                <div className="med-gallery-overlay">
+                  <strong>{language === 'hi' ? 'संगठित कामगार' : language === 'mr' ? 'संघटित कामगार' : 'Organized Workforce'}</strong>
+                  <p>{language === 'hi' ? '100% आधार व बैंक सत्यापित' : language === 'mr' ? '१००% आधार व बँक सत्यापित' : '100% Aadhaar & Bank KYC'}</p>
+                  <div className="med-pill-tag green">
+                    <CheckCircle2 className="w-3 h-3" />
+                    <span>9 Yrs Tenure · Ready</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Center Wide Hero Card: Family Protection & Auto-Settlement */}
+              <div className="med-gallery-card center">
+                <Image
+                  src="/assets/hero-service.jpg"
+                  alt="EPFO officer assisting a member at a service centre"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="med-gallery-photo"
+                />
+                <div className="med-gallery-center-content">
+                  <div className="med-floating-badge top-right">
+                    <Zap className="w-3.5 h-3.5 text-amber-500" />
+                    <span>100% Fast Response (72h)</span>
+                  </div>
+                  <div className="med-center-visual-badge">
+                    <EpfoLogo size={44} />
+                    <div className="med-center-badge-text">
+                      <strong>{language === 'hi' ? '₹5 लाख तक स्वतः निपटान' : language === 'mr' ? '₹५ लाख थेट ऑटो-मंजुरी' : '₹5L Fast-Lane Settlement'}</strong>
+                      <span>{language === 'hi' ? 'चिकित्सा, आवास व शिक्षा अग्रिम' : language === 'mr' ? 'वैद्यकीय व गृहनिर्माण अ‍ॅडव्हान्स' : 'Medical, Housing & Education advances'}</span>
+                    </div>
+                  </div>
+                  <div className="med-floating-badge bottom-left">
+                    <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>8.25% Annual Compounding</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Card: Senior Pensioner / Prayaas */}
+              <div className="med-gallery-card right photo">
+                <Image
+                  src="/assets/hero-pensioner.jpg"
+                  alt="EPS-95 pensioner"
+                  fill
+                  sizes="(min-width: 768px) 25vw, 100vw"
+                  className="med-gallery-photo"
+                />
+                <div className="med-gallery-overlay">
+                  <strong>{language === 'hi' ? 'पेंशनभोगी (EPS-95)' : language === 'mr' ? 'पेन्शनधारक (EPS-95)' : 'EPS-95 Pensioners'}</strong>
+                  <p>{language === 'hi' ? 'प्रयास: पहले दिन ही पीपीओ' : language === 'mr' ? 'प्रयास: पहिल्याच दिवशी पीपीओ' : 'Prayaas: Day-1 PPO Handover'}</p>
+                  <div className="med-pill-tag amber">
+                    <Star className="w-3 h-3" />
+                    <span>78 Lakh Beneficiaries</span>
+                  </div>
+                </div>
+              </div>
+            </div>
         </section>
 
         {/* 3. BENTO GRID: YOUR TRUSTED SOCIAL SECURITY PROVIDER */}
@@ -761,6 +887,7 @@ export default function MedicareStyleEpfoLandingPage() {
             <div className="med-footer-nav-col">
               <strong>Legal & Grievance</strong>
               <Link href="/claim/PF-48291/explain">Statutory 20-Day Rights</Link>
+              <Link href="/offices">Find Your EPFO Office</Link>
               <a href="https://epfigms.gov.in" target="_blank" rel="noopener noreferrer">EPFiGMS Portal</a>
               <Link href="/honesty">Deterministic Rules Audit</Link>
               <a href="https://www.india.gov.in" target="_blank" rel="noopener noreferrer">Government of India</a>

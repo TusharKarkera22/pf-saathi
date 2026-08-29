@@ -51,7 +51,8 @@ and fire every channel at once, which gets tickets merged and closed as duplicat
 The screen counts against the real deadline from the 2026 Schemes, computes the **penal interest
 owed**, and unlocks one escalation rung at a time — RO email (day 7), EPFiGMS (day 20), CPGRAMS
 (day 30), DPG (day 45) — with an RTI running in parallel. Later rungs stay locked, with the reason
-shown. Every rung produces a finished, pre-filled letter citing the correct authority.
+shown. Every rung produces a finished, pre-filled letter citing the correct authority — addressed
+to a real office, via the finder below.
 
 ### C — Reason Decoder · `/claim/PF-52310/why`
 **Rejected in a shorthand nobody translates.** The portal prints its internal remark verbatim and stops.
@@ -61,6 +62,18 @@ The screen decodes eight real remark strings into plain language across three la
 names it as known post-migration behaviour, and — where EPFO has already ruled a rejection invalid —
 quotes its own circular back. The demo case is a transfer refused for one day of service overlap,
 which EPFO's head office instructed all Regional Offices to stop rejecting on **20 May 2025**.
+
+---
+
+### Where to send it · `/offices`
+Every escalation letter has to reach a named office, and the letter used to end by telling the
+member to go look the address up on epfo.gov.in. All **265 offices EPFO publishes** are now in the
+app, searchable by city, state or office name, and the RO letter prints the postal address itself.
+Where a city runs more than one Regional Office — Pune runs three — the letter says so rather than
+quietly picking one.
+
+EPFO publishes a postal address for every office and an email for none, so this carries none.
+An address guessed from a naming pattern would be worse than no address at all.
 
 ---
 
@@ -92,9 +105,11 @@ Six rules held to on every screen, each a response to something a real member re
 5. **One next step, not five** — sequence beats completeness; locked rungs stop self-harm.
 6. **Say what is real** — synthetic data is labelled, documented facts are cited.
 
-Accessibility is treated as product, not polish: skip-to-content, text resizing that persists,
-read-aloud for low-literacy members, 44px touch targets, reduced-motion support, and
-English / हिन्दी / मराठी throughout.
+Accessibility is treated as product, not polish: skip-to-content, read-aloud for low-literacy
+members, 44px touch targets, reduced-motion support, and English / हिन्दी / मराठी throughout.
+Reading adjustments — text size, a higher-legibility typeface, visible link boundaries, looser
+line spacing, inverted contrast — sit behind one header control and **survive the next page
+load**, which is the part the official widget gets wrong.
 
 ---
 
@@ -118,7 +133,7 @@ member) whose `persona` column selects which demonstrator dataset a member sees.
 gating lives in `src/proxy.ts` — Next.js 16 renamed the `middleware` convention to `proxy`.
 
 ```bash
-npm test          # 137 tests
+npm test          # 147 tests
 npm run build
 ```
 
@@ -136,8 +151,34 @@ never in a component.
 | `src/rules/reasons.ts` | Eight rejection codes, owner mapping, status-regression detection |
 | `src/rules/blockers.ts` | Ten pre-submission blockers |
 | `src/lib/letters.ts` | Six statutory letters, pre-filled from the live claim record |
+| `src/app/_data/offices.ts` | All 265 EPFO offices, verbatim from epfo.gov.in |
 
 Next.js 16 App Router · Supabase auth · Vitest.
+
+---
+
+## Weight
+
+Government portals fail hardest exactly when most people need them. The homepage is
+statically prerendered — 14 of 15 routes are — so under load it is a file read, not a render.
+
+| Lighthouse, mobile, 29 Aug 2026 | PF Saathi | epfo.gov.in |
+| --- | --- | --- |
+| Page weight | **409 KB** | 17,361 KB |
+| Requests | **30** | 415 |
+| First Contentful Paint | **2.8 s** | 17.1 s |
+| Largest Contentful Paint | **3.8 s** | 38.6 s |
+| Time to Interactive | **3.8 s** | 51.3 s |
+| Performance score | **81** | 44 |
+| Accessibility score | **92** | 79 |
+
+Read the paint times with the caveat that ours were measured against a local production
+build and epfo.gov.in over the public internet. **Page weight and request count are the
+figures that do not depend on where either site is hosted** — those are the ones to quote.
+
+`ab -n 2000 -c 100` against the production build returns ~900 req/s with zero failures from
+one Node process on a laptop; in production these routes are static files a CDN serves without
+touching the origin at all.
 
 ---
 
@@ -148,7 +189,8 @@ The app carries this same disclosure at **`/honesty`**, so it can be checked mid
 **Documented and cited** — the 20-day limit and 12% penal interest (Schemes 2026, in force
 29 June 2026); the EPF Officers' Association letter of 5 August 2026; the service-overlap
 circular of 20 May 2025; the 33.8% rejection rate; every portal status and rejection string
-shown; that EPFO does not retry a failed credit.
+shown; that EPFO does not retry a failed credit; the name, postal address and location of all
+265 EPFO offices, reproduced from epfo.gov.in's own office locator.
 
 **Synthetic** — all three members and their UANs, every claim ID, amount, date, bank account
 and UTR. There is no live EPFO connection and no real member data is held anywhere.

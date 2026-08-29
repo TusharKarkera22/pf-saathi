@@ -18,9 +18,11 @@ import {
   FileText,
   LogIn,
   LogOut,
+  MapPin,
 } from 'lucide-react';
 import { EpfoLogo, IndiaEmblem } from './epfo-logo';
 import { AudioGuide } from './audio-guide';
+import { A11yPanel } from './a11y-panel';
 import { JargonBusterModal } from './jargon-buster';
 import { PassbookDrawer } from './passbook-drawer';
 import { useLanguage } from './language-context';
@@ -130,6 +132,10 @@ export function AppShell({
                 <button type="button" className="a11y-btn" onClick={() => setFontScale(1)} aria-pressed={fontScale === 1} title="Normal text size">A</button>
                 <button type="button" className="a11y-btn" onClick={() => setFontScale(1.15)} aria-pressed={fontScale === 1.15} title="Increase text size">A<span className="a11y-sign">+</span></button>
               </div>
+
+              {/* Everything else that changes how the page reads lives behind one
+                  icon, so adding four settings costs the header one control. */}
+              <A11yPanel onResetTextSize={() => setFontScale(1)} />
 
               <div style={{ position: 'relative' }}>
                 <button
@@ -262,29 +268,33 @@ export function AppShell({
               </Link>
             </div>
 
-            {/* Quick Passbook preview card */}
-            <div className="sidebar-card">
-              <div className="sidebar-card-stat">
-                <span className="sidebar-stat-label">
-                  {language === 'hi' ? 'संचित पीएफ बैलेंस' : language === 'mr' ? 'संचित पीएफ रक्कम' : 'Accumulated PF'}
-                </span>
-                <span className="sidebar-stat-badge">
-                  8.25% p.a.
-                </span>
+            {/* Quick Passbook preview card. Signed-in only: pages like /offices
+                and /honesty are public, and a balance has no business showing
+                to someone who has not proved they own it. */}
+            {signedIn === true && (
+              <div className="sidebar-card">
+                <div className="sidebar-card-stat">
+                  <span className="sidebar-stat-label">
+                    {language === 'hi' ? 'संचित पीएफ बैलेंस' : language === 'mr' ? 'संचित पीएफ रक्कम' : 'Accumulated PF'}
+                  </span>
+                  <span className="sidebar-stat-badge">
+                    8.25% p.a.
+                  </span>
+                </div>
+                <div className="sidebar-stat-amount">₹3,10,000</div>
+                <p className="sidebar-stat-sub">
+                  {language === 'hi' ? '₹2,32,500 निकासी योग्य · ₹77,500 सुरक्षित' : language === 'mr' ? '₹२,३२,५०० काढण्यायोग्य · ₹७७,५०० सुरक्षित' : '₹2,32,500 available · ₹77,500 protected'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setIsPassbookOpen(true)}
+                  className="sidebar-link"
+                >
+                  <Wallet className="w-3.5 h-3.5 text-blue-600" />
+                  <span>{t.viewPassbook} →</span>
+                </button>
               </div>
-              <div className="sidebar-stat-amount">₹3,10,000</div>
-              <p className="sidebar-stat-sub">
-                {language === 'hi' ? '₹2,32,500 निकासी योग्य · ₹77,500 सुरक्षित' : language === 'mr' ? '₹२,३२,५०० काढण्यायोग्य · ₹७७,५०० सुरक्षित' : '₹2,32,500 available · ₹77,500 protected'}
-              </p>
-              <button
-                type="button"
-                onClick={() => setIsPassbookOpen(true)}
-                className="sidebar-link"
-              >
-                <Wallet className="w-3.5 h-3.5 text-blue-600" />
-                <span>{t.viewPassbook} →</span>
-              </button>
-            </div>
+            )}
 
             {/* Official EPFO Links Card */}
             <div className="sidebar-card">
@@ -292,6 +302,14 @@ export function AppShell({
                 {language === 'hi' ? 'आधिकारिक ईपीएफओ पोर्टल' : language === 'mr' ? 'अधिकृत ईपीएफओ पोर्टल्स' : 'Official EPFO Portals'}
               </div>
               <ul className="official-links-list">
+                <li>
+                  <Link href="/offices">
+                    <span>
+                      {language === 'hi' ? 'अपना EPFO कार्यालय खोजें' : language === 'mr' ? 'तुमचे EPFO कार्यालय शोधा' : 'Find your EPFO office'}
+                    </span>
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                  </Link>
+                </li>
                 <li>
                   <a href="https://unifiedportal-mem.epfindia.gov.in/memberinterface/" target="_blank" rel="noopener noreferrer">
                     <span>Unified Member Portal (UAN)</span>

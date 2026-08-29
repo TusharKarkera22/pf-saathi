@@ -63,6 +63,19 @@ function LoginView() {
   const state = mode === 'signin' ? signInState : signUpState;
   const pending = mode === 'signin' ? signingIn : signingUp;
 
+  const pendingLabel =
+    mode === 'signin'
+      ? language === 'hi'
+        ? 'साइन इन हो रहा है…'
+        : language === 'mr'
+        ? 'साइन इन होत आहे…'
+        : 'Signing in…'
+      : language === 'hi'
+      ? 'खाता बन रहा है…'
+      : language === 'mr'
+      ? 'खाते तयार होत आहे…'
+      : 'Creating account…';
+
   const useDemo = (demoEmail: string) => {
     setMode('signin');
     setEmail(demoEmail);
@@ -191,7 +204,16 @@ function LoginView() {
             </button>
           </div>
 
-          <form action={mode === 'signin' ? signInAction : signUpAction} className="auth-form">
+          <form
+            action={mode === 'signin' ? signInAction : signUpAction}
+            className="auth-form"
+            aria-busy={pending}
+          >
+            {/* Signing in is a round-trip to the auth server and takes seconds on
+                mobile data. A fieldset is the platform's own way to freeze every
+                control inside it at once — the submit button keeps rendering its
+                own spinner regardless. */}
+            <fieldset className="auth-fieldset" disabled={pending}>
             <input type="hidden" name="next" value={next} />
 
             {mode === 'signup' && (
@@ -280,7 +302,7 @@ function LoginView() {
               {pending ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>{mode === 'signin' ? 'Signing in…' : 'Creating account…'}</span>
+                  <span>{pendingLabel}</span>
                 </>
               ) : (
                 <>
@@ -301,6 +323,13 @@ function LoginView() {
                 </>
               )}
             </button>
+            </fieldset>
+
+            {/* Announced to screen readers, which otherwise get no signal that
+                anything is happening for the whole wait. */}
+            <span role="status" aria-live="polite" className="sr-only">
+              {pending ? pendingLabel : ''}
+            </span>
           </form>
         </div>
 
@@ -328,6 +357,7 @@ function LoginView() {
               key={acct.email}
               type="button"
               className="auth-demo-row"
+              disabled={pending}
               onClick={() => useDemo(acct.email)}
             >
               <span className="auth-demo-copy">

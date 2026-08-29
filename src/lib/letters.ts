@@ -1,5 +1,6 @@
 import type { RungId } from '@/rules/sla';
 import { STATUTORY_LIMIT_DAYS } from '@/rules/sla';
+import { searchOffices } from '@/app/_data/offices';
 
 export interface LetterContext {
   memberName: string;
@@ -40,6 +41,30 @@ Status shown on the member portal: "${c.portalStatus}"
 Days elapsed as on ${c.today}: ${c.elapsedDays}`;
 
 /**
+ * The office's real postal address, so the letter can actually be posted.
+ *
+ * This used to read "find the address on epfo.gov.in under Contact Us" — which
+ * sent the member back to the portal we are replacing, holding a letter with
+ * nowhere to send it. EPFO publishes an address for every office and an email
+ * for none, so postal is what we can state truthfully. It is also the correct
+ * channel for RTI: the posting receipt is what starts the 30-day clock.
+ */
+function postalAddress(office: string): string {
+  const hits = searchOffices(office);
+  if (hits.length === 0) return 'By post — find your office at /offices';
+
+  const [best, ...rest] = hits;
+  const line = `By post — ${best.name}, ${best.address}`;
+
+  // Several cities run more than one Regional Office (Pune has three, Delhi
+  // more). Posting to the wrong one loses weeks. We name the likeliest and say
+  // plainly that it is a guess, rather than letting the member assume it isn't.
+  return rest.length > 0
+    ? `${line} — note: ${hits.length} EPFO offices serve ${office}; confirm yours at /offices before posting`
+    : line;
+}
+
+/**
  * Produces the finished artefact for a rung. Every one states the same verified
  * facts; what changes is the authority being invoked, which is exactly what
  * members get wrong when they escalate.
@@ -49,7 +74,7 @@ export function letterFor(rung: RungId, c: LetterContext): Letter | null {
     case 'ro_email':
       return {
         to: `Regional PF Commissioner, ${c.office}`,
-        where: 'Email — find the address on epfo.gov.in under Contact Us → Regional Offices',
+        where: postalAddress(c.office),
         subject: `Request for status — Claim ${c.claimId} pending ${c.elapsedDays} days (UAN ${c.maskedUan})`,
         body: `Respected Sir/Madam,
 

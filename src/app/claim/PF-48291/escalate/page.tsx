@@ -9,6 +9,7 @@ import {
   Check,
   Copy,
   ExternalLink,
+  MapPin,
   FileText,
   Lock,
   Scale,
@@ -230,7 +231,13 @@ export default function EscalatePage() {
                                   <strong>To</strong> {letter.to}
                                 </span>
                                 <span>
-                                  <ExternalLink className="w-3 h-3" /> {letter.where}
+                                  {/* The RO rung is posted, the rest are filed online. */}
+                                  {letter.where.startsWith('By post') ? (
+                                    <MapPin className="w-3 h-3" />
+                                  ) : (
+                                    <ExternalLink className="w-3 h-3" />
+                                  )}{' '}
+                                  {letter.where}
                                 </span>
                                 <span>
                                   <strong>Subject</strong> {letter.subject}

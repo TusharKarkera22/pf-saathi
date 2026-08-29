@@ -6742,3 +6742,671 @@ button {
   margin: 0;
   max-width: 60ch;
 }
+
+/* ============================================================
+   OFFICE FINDER  (/offices)
+   Which EPFO office holds your file. Exists so the escalation
+   letters in Case B have a real address to be posted to.
+   ============================================================ */
+
+.off-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.off-search-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.off-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--epfo-text-subtle);
+  pointer-events: none;
+}
+
+.off-search,
+.off-state {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--epfo-border-dark);
+  border-radius: 10px;
+  background: var(--epfo-surface);
+  color: var(--epfo-text-main);
+  font-size: 0.9375rem;
+  padding: 10px 12px;
+}
+
+.off-search {
+  padding-left: 36px;
+}
+
+.off-search:focus-visible,
+.off-state:focus-visible {
+  outline: 2px solid var(--epfo-blue);
+  outline-offset: 1px;
+  border-color: var(--epfo-blue);
+}
+
+.off-count-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.off-count {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--epfo-text-main);
+}
+
+.off-legend {
+  font-size: 0.75rem;
+  color: var(--epfo-text-muted);
+}
+
+.off-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.off-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--epfo-surface);
+  border: 1px solid var(--epfo-border);
+  border-radius: 12px;
+}
+
+.off-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.off-card-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--epfo-blue);
+}
+
+.off-card-titles {
+  min-width: 0;
+}
+
+.off-name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--epfo-text-main);
+}
+
+.off-state-label {
+  font-size: 0.75rem;
+  color: var(--epfo-text-muted);
+}
+
+.off-address {
+  margin: 0;
+  font-style: normal;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--epfo-text-muted);
+}
+
+.off-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.off-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--epfo-border-dark);
+  border-radius: 8px;
+  background: var(--epfo-surface-alt);
+  color: var(--epfo-text-main);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.off-action:hover {
+  background: var(--epfo-blue-subtle);
+  border-color: var(--epfo-blue-border);
+  color: var(--epfo-blue-hover);
+}
+
+.off-empty {
+  padding: 20px;
+  background: var(--epfo-saffron-subtle);
+  border: 1px solid var(--epfo-saffron-border);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  color: var(--epfo-text-main);
+}
+
+.off-note {
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--epfo-surface-alt);
+  border: 1px solid var(--epfo-border);
+  border-radius: 12px;
+}
+
+.off-note-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--epfo-navy);
+}
+
+.off-note-head h2 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.off-note p {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--epfo-text-muted);
+}
+
+.off-note-src {
+  font-size: 0.75rem !important;
+}
+
+.off-note a {
+  color: var(--epfo-blue);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .off-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   WHAT WENT WRONG  (landing)
+   The slot epfo.gov.in gives to "EPFO and You". Same position,
+   keyed on symptoms rather than on form names.
+   ============================================================ */
+
+/* No horizontal padding: .med-landing-wrapper already sets the page gutter, and
+   adding our own would inset these cards 16px past the hero gallery above them. */
+.sym-section {
+  padding: 20px 0 8px;
+}
+
+.sym-head {
+  max-width: 640px;
+  margin-bottom: 22px;
+}
+
+.sym-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--epfo-blue);
+}
+
+.sym-heading {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--epfo-text-main);
+}
+
+.sym-sub {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--epfo-text-muted);
+}
+
+.sym-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.sym-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px;
+  background: var(--epfo-surface);
+  border: 1px solid var(--epfo-border);
+  border-top: 3px solid var(--epfo-border-dark);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.sym-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.sym-card.crimson { border-top-color: var(--epfo-crimson); }
+.sym-card.amber { border-top-color: var(--epfo-saffron); }
+.sym-card.indigo { border-top-color: var(--epfo-blue); }
+.sym-card.slate { border-top-color: var(--epfo-text-subtle); }
+
+.sym-card.crimson:hover { border-color: var(--epfo-crimson-border); }
+.sym-card.amber:hover { border-color: var(--epfo-saffron-border); }
+.sym-card.indigo:hover { border-color: var(--epfo-blue-border); }
+
+/* The card for the failure we have not built. Deliberately quieter than the
+   three that work, but never hidden. */
+.sym-card.unbuilt {
+  background: var(--epfo-surface-alt);
+}
+
+.sym-tag {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--epfo-text-subtle);
+}
+
+.sym-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.sym-card.crimson .sym-icon { color: var(--epfo-crimson); }
+.sym-card.amber .sym-icon { color: var(--epfo-saffron-deep); }
+.sym-card.indigo .sym-icon { color: var(--epfo-blue); }
+.sym-card.slate .sym-icon { color: var(--epfo-text-subtle); }
+
+.sym-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--epfo-text-main);
+}
+
+.sym-body {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--epfo-text-muted);
+}
+
+.sym-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--epfo-blue);
+}
+
+.sym-card.slate .sym-cta {
+  color: var(--epfo-text-muted);
+}
+
+/* The 20-day question EPFO's own FAQ poses and leaves unanswered. */
+.sym-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0;
+  margin-top: 14px;
+  border: 1px solid var(--epfo-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.sym-faq-q {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px;
+  background: var(--epfo-surface-alt);
+  color: var(--epfo-text-muted);
+}
+
+.sym-faq-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--epfo-text-subtle);
+}
+
+.sym-faq-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--epfo-text-main);
+}
+
+.sym-faq-a {
+  min-width: 0;
+  padding: 20px;
+  background: var(--epfo-surface);
+}
+
+.sym-faq-a p {
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--epfo-text-main);
+}
+
+.sym-faq-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sym-faq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid var(--epfo-border-dark);
+  border-radius: 9px;
+  background: var(--epfo-surface);
+  color: var(--epfo-text-main);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sym-faq-btn:hover {
+  background: var(--epfo-blue-subtle);
+  border-color: var(--epfo-blue-border);
+  color: var(--epfo-blue-hover);
+}
+
+.sym-faq-btn.primary {
+  background: var(--epfo-blue);
+  border-color: var(--epfo-blue);
+  color: #ffffff;
+}
+
+.sym-faq-btn.primary:hover {
+  background: var(--epfo-blue-hover);
+  border-color: var(--epfo-blue-hover);
+  color: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .sym-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.off-more {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border: 1px solid var(--epfo-border-dark);
+  border-radius: 10px;
+  background: var(--epfo-surface);
+  color: var(--epfo-text-main);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.off-more:hover {
+  background: var(--epfo-blue-subtle);
+  border-color: var(--epfo-blue-border);
+  color: var(--epfo-blue-hover);
+}
+
+/* ============================================================
+   READING ADJUSTMENTS
+   Applied to <html> so they reach every page, and persisted —
+   the official portal drops these on the next page load.
+   ============================================================ */
+
+/* Higher-legibility type. We override the --font-sans token rather than
+   shipping OpenDyslexic: a webfont download is the last thing a member on a
+   slow connection needs, and these stacks are already on the device. */
+html.a11y-readable {
+  --font-sans: Verdana, Tahoma, 'DejaVu Sans', 'Segoe UI', sans-serif;
+  letter-spacing: 0.012em;
+  word-spacing: 0.08em;
+}
+
+/* Link boundaries made visible, so they are not signalled by colour alone. */
+html.a11y-links a,
+html.a11y-links .sidebar-link,
+html.a11y-links .footer-link {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+html.a11y-spacing body {
+  line-height: 1.9;
+}
+
+html.a11y-spacing p,
+html.a11y-spacing li,
+html.a11y-spacing address {
+  margin-bottom: 0.75em;
+  line-height: 1.95;
+}
+
+/* Inverted contrast. Media is inverted back so photographs stay readable —
+   without the second filter every face on the site turns into a negative. */
+html.a11y-invert {
+  filter: invert(1) hue-rotate(180deg);
+  background: #ffffff;
+}
+
+html.a11y-invert img,
+html.a11y-invert video,
+html.a11y-invert svg image,
+html.a11y-invert .med-gallery-photo {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.a11y-panel-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.a11y-panel-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.a11y-panel-dot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--epfo-emerald);
+}
+
+.a11y-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 120;
+  width: 218px;
+  padding: 8px;
+  background: var(--epfo-surface);
+  border: 1px solid var(--epfo-border-dark);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+
+.a11y-panel-title {
+  margin: 2px 6px 6px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--epfo-text-subtle);
+}
+
+.a11y-panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--epfo-text-main);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.a11y-panel-row:hover {
+  background: var(--epfo-surface-alt);
+}
+
+.a11y-panel-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border: 1px solid var(--epfo-border-dark);
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+.a11y-panel-row.on .a11y-panel-check {
+  background: var(--epfo-emerald);
+  border-color: var(--epfo-emerald);
+}
+
+.a11y-panel-reset {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 34px;
+  margin-top: 4px;
+  padding: 7px 8px;
+  border: 0;
+  border-top: 1px solid var(--epfo-border);
+  border-radius: 0 0 7px 7px;
+  background: transparent;
+  color: var(--epfo-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-panel-reset:hover {
+  color: var(--epfo-crimson);
+}
+
+/* Sign-in takes a real round-trip to the auth server. The fieldset freezes the
+   form for its duration; it carries no styling of its own so the layout inside
+   is unchanged. */
+.auth-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.auth-fieldset:disabled {
+  /* Reads as "working", without hiding what was typed. */
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.auth-demo-row:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+/* Visible to screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The hero photography now sits below "What went wrong?", so it needs its own
+   section rather than inheriting the hero's centred flex column. */
+.med-gallery-section {
+  padding: 8px 0 10px;
+}
