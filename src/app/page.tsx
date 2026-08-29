@@ -173,6 +173,79 @@ export default function MedicareStyleEpfoLandingPage() {
 
         </section>
 
+        {/* Hero imagery, then the question. The three photographs carry the
+           audience — worker, family, pensioner — before we ask what broke. */}
+        <section className="med-gallery-section">
+            <div className="med-gallery-grid">
+              {/* Left Card: Workforce / KYC Member */}
+              <div className="med-gallery-card left photo">
+                <Image
+                  src="/assets/hero-worker.jpg"
+                  alt="Factory employee covered by EPF"
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 25vw, 100vw"
+                  className="med-gallery-photo"
+                />
+                <div className="med-gallery-overlay">
+                  <strong>{language === 'hi' ? 'संगठित कामगार' : language === 'mr' ? 'संघटित कामगार' : 'Organized Workforce'}</strong>
+                  <p>{language === 'hi' ? '100% आधार व बैंक सत्यापित' : language === 'mr' ? '१००% आधार व बँक सत्यापित' : '100% Aadhaar & Bank KYC'}</p>
+                  <div className="med-pill-tag green">
+                    <CheckCircle2 className="w-3 h-3" />
+                    <span>9 Yrs Tenure · Ready</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Center Wide Hero Card: Family Protection & Auto-Settlement */}
+              <div className="med-gallery-card center">
+                <Image
+                  src="/assets/hero-service.jpg"
+                  alt="EPFO officer assisting a member at a service centre"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="med-gallery-photo"
+                />
+                <div className="med-gallery-center-content">
+                  <div className="med-floating-badge top-right">
+                    <Zap className="w-3.5 h-3.5 text-amber-500" />
+                    <span>100% Fast Response (72h)</span>
+                  </div>
+                  <div className="med-center-visual-badge">
+                    <EpfoLogo size={44} />
+                    <div className="med-center-badge-text">
+                      <strong>{language === 'hi' ? '₹5 लाख तक स्वतः निपटान' : language === 'mr' ? '₹५ लाख थेट ऑटो-मंजुरी' : '₹5L Fast-Lane Settlement'}</strong>
+                      <span>{language === 'hi' ? 'चिकित्सा, आवास व शिक्षा अग्रिम' : language === 'mr' ? 'वैद्यकीय व गृहनिर्माण अ‍ॅडव्हान्स' : 'Medical, Housing & Education advances'}</span>
+                    </div>
+                  </div>
+                  <div className="med-floating-badge bottom-left">
+                    <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>8.25% Annual Compounding</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Card: Senior Pensioner / Prayaas */}
+              <div className="med-gallery-card right photo">
+                <Image
+                  src="/assets/hero-pensioner.jpg"
+                  alt="EPS-95 pensioner"
+                  fill
+                  sizes="(min-width: 768px) 25vw, 100vw"
+                  className="med-gallery-photo"
+                />
+                <div className="med-gallery-overlay">
+                  <strong>{language === 'hi' ? 'पेंशनभोगी (EPS-95)' : language === 'mr' ? 'पेन्शनधारक (EPS-95)' : 'EPS-95 Pensioners'}</strong>
+                  <p>{language === 'hi' ? 'प्रयास: पहले दिन ही पीपीओ' : language === 'mr' ? 'प्रयास: पहिल्याच दिवशी पीपीओ' : 'Prayaas: Day-1 PPO Handover'}</p>
+                  <div className="med-pill-tag amber">
+                    <Star className="w-3 h-3" />
+                    <span>78 Lakh Beneficiaries</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </section>
+
         {/* 2.5 WHAT WENT WRONG — the wayfinding slot epfo.gov.in gives to
              "EPFO and You", keyed on symptoms instead of forms. */}
         <section className="sym-section" aria-labelledby="sym-heading">
@@ -251,79 +324,6 @@ export default function MedicareStyleEpfoLandingPage() {
               </div>
             </div>
           </div>
-        </section>
-
-        {/* The gallery follows the question rather than preceding it: a member
-           should meet their own problem before they meet our photography. */}
-        <section className="med-gallery-section">
-            <div className="med-gallery-grid">
-              {/* Left Card: Workforce / KYC Member */}
-              <div className="med-gallery-card left photo">
-                <Image
-                  src="/assets/hero-worker.jpg"
-                  alt="Factory employee covered by EPF"
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 25vw, 100vw"
-                  className="med-gallery-photo"
-                />
-                <div className="med-gallery-overlay">
-                  <strong>{language === 'hi' ? 'संगठित कामगार' : language === 'mr' ? 'संघटित कामगार' : 'Organized Workforce'}</strong>
-                  <p>{language === 'hi' ? '100% आधार व बैंक सत्यापित' : language === 'mr' ? '१००% आधार व बँक सत्यापित' : '100% Aadhaar & Bank KYC'}</p>
-                  <div className="med-pill-tag green">
-                    <CheckCircle2 className="w-3 h-3" />
-                    <span>9 Yrs Tenure · Ready</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Center Wide Hero Card: Family Protection & Auto-Settlement */}
-              <div className="med-gallery-card center">
-                <Image
-                  src="/assets/hero-service.jpg"
-                  alt="EPFO officer assisting a member at a service centre"
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="med-gallery-photo"
-                />
-                <div className="med-gallery-center-content">
-                  <div className="med-floating-badge top-right">
-                    <Zap className="w-3.5 h-3.5 text-amber-500" />
-                    <span>100% Fast Response (72h)</span>
-                  </div>
-                  <div className="med-center-visual-badge">
-                    <EpfoLogo size={44} />
-                    <div className="med-center-badge-text">
-                      <strong>{language === 'hi' ? '₹5 लाख तक स्वतः निपटान' : language === 'mr' ? '₹५ लाख थेट ऑटो-मंजुरी' : '₹5L Fast-Lane Settlement'}</strong>
-                      <span>{language === 'hi' ? 'चिकित्सा, आवास व शिक्षा अग्रिम' : language === 'mr' ? 'वैद्यकीय व गृहनिर्माण अ‍ॅडव्हान्स' : 'Medical, Housing & Education advances'}</span>
-                    </div>
-                  </div>
-                  <div className="med-floating-badge bottom-left">
-                    <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>8.25% Annual Compounding</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Card: Senior Pensioner / Prayaas */}
-              <div className="med-gallery-card right photo">
-                <Image
-                  src="/assets/hero-pensioner.jpg"
-                  alt="EPS-95 pensioner"
-                  fill
-                  sizes="(min-width: 768px) 25vw, 100vw"
-                  className="med-gallery-photo"
-                />
-                <div className="med-gallery-overlay">
-                  <strong>{language === 'hi' ? 'पेंशनभोगी (EPS-95)' : language === 'mr' ? 'पेन्शनधारक (EPS-95)' : 'EPS-95 Pensioners'}</strong>
-                  <p>{language === 'hi' ? 'प्रयास: पहले दिन ही पीपीओ' : language === 'mr' ? 'प्रयास: पहिल्याच दिवशी पीपीओ' : 'Prayaas: Day-1 PPO Handover'}</p>
-                  <div className="med-pill-tag amber">
-                    <Star className="w-3 h-3" />
-                    <span>78 Lakh Beneficiaries</span>
-                  </div>
-                </div>
-              </div>
-            </div>
         </section>
 
         {/* 3. BENTO GRID: YOUR TRUSTED SOCIAL SECURITY PROVIDER */}

@@ -6966,7 +6966,7 @@ button {
 /* No horizontal padding: .med-landing-wrapper already sets the page gutter, and
    adding our own would inset these cards 16px past the hero gallery above them. */
 .sym-section {
-  padding: 20px 0 8px;
+  padding: 40px 0 8px;
 }
 
 .sym-head {
@@ -7405,8 +7405,8 @@ html.a11y-invert .med-gallery-photo {
   border: 0;
 }
 
-/* The hero photography now sits below "What went wrong?", so it needs its own
-   section rather than inheriting the hero's centred flex column. */
+/* The gallery sits outside the hero's centred flex column now that a section
+   follows it, so it carries its own spacing. */
 .med-gallery-section {
   padding: 8px 0 10px;
 }
